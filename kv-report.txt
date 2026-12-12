@@ -1,2 +1,2 @@
-== KV delete flights:SOF Thu Oct  8 07:19:48 UTC 2026 ==
-{"result":null,"errors":[],"messages":[],"success":true}
+== KV list stats:2026-12-12 Sat Dec 12 20:11:22 UTC 2026 ==
+{"result":[],"errors":[],"messages":[],"success":true,"result_info":{"count":0,"cursor":""}}
