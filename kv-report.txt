@@ -1,2 +1,2 @@
-== KV list stats: Sat Dec 12 20:12:09 UTC 2026 ==
-{"result":[{"name":"stats:2026-11-06:pageview","expiration":1797414429},{"name":"stats:2026-11-07:pageview","expiration":1797501224},{"name":"stats:2026-11-08:pageview","expiration":1797576040},{"name":"stats:2026-11-10:pageview","expiration":1797769579}],"errors":[],"messages":[],"success":true,"result_info":{"count":4,"cursor":""}}
+== KV list stats:2026-12-12 Sat Dec 12 20:17:22 UTC 2026 ==
+{"result":[],"errors":[],"messages":[],"success":true,"result_info":{"count":0,"cursor":""}}
