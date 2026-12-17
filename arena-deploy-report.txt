@@ -1,7 +1,6 @@
-== AI Cyber Arena deploy Thu Dec 17 05:05:57 UTC 2026 ==
-arena commit: ac25e60
+== AI Cyber Arena deploy Thu Dec 17 06:57:53 UTC 2026 ==
+arena commit: 3ad9a7d
 --- wrangler (tail) ---
-env.AI_DISABLED ("false")                                                      Environment Variable      
 env.ACCESS_CODE_SHA256 ("29323196986bfcce6866bd695a3442cb3634f...")            Environment Variable      
 env.ADMIN_TOKEN_SHA256 ("1e4fceb68278097cfc56ff3ee246d0d35a8ef...")            Environment Variable      
 env.MAX_ROUNDS ("50")                                                          Environment Variable      
@@ -16,25 +15,25 @@ env.RATE_LIMIT_PER_MINUTE ("60")                                               E
 env.REQUEST_TIMEOUT_MS ("45000")                                               Environment Variable      
 env.ANTHROPIC_MODELS ("")                                                      Environment Variable      
 env.OPENAI_MODELS ("")                                                         Environment Variable      
+env.WORKERS_AI_MODELS ("@cf/openai/gpt-oss-120b,@cf/meta/llam...")             Environment Variable      
 env.DEFAULT_ANTHROPIC_MODEL ("")                                               Environment Variable      
 env.DEFAULT_OPENAI_MODEL ("")                                                  Environment Variable      
 env.PRICING_JSON ("{}")                                                        Environment Variable      
 
-Uploaded ai-cyber-arena (1.40 sec)
-Deployed ai-cyber-arena triggers (0.40 sec)
+Uploaded ai-cyber-arena (1.87 sec)
+Deployed ai-cyber-arena triggers (0.41 sec)
   https://ai-cyber-arena.mihov-emil.workers.dev
-Current Version ID: e8a34e81-9bfa-4d7c-9505-189804e77f96
+Current Version ID: 04fb8d01-5402-41af-b0e4-e823b59fa0b7
 
 Cloudflare collects anonymous telemetry about your usage of Wrangler. Learn more at https://github.com/cloudflare/workers-sdk/tree/main/packages/wrangler/telemetry.md
 --- GET /api/health ---
 {"ok":true,"version":"1.0.0"}
 --- GET /api/status ---
-error code: 1042
-
+{"version":"1.0.0","aiEnabled":true,"accessControl":true,"providers":{"anthropic":false,"openai":false,"workers-ai":true,"demo":true},"defaults":{"anthropic":"","openai":""},"limits":{"maxRounds":50,"maxTokensPerRequest":1500,"maxTokensPerBattle":300000,"maxTokensPerDay":2000000,"maxCostPerBattleUSD":2,"maxCostPerDayUSD":10,"maxBattleMinutes":45,"rateLimitPerMinute":60,"pricingConfiguredFor":[]},"today":{"tokens":0,"costUSD":0,"realBattles":0}}
 --- foreign origin (expect 403) ---
-404
+403
 --- real battle without access code (expect 400 not_configured or 401) ---
 {"error":"anthropic_not_configured"}
 --- demo battle through the Worker (Durable Objects) ---
-status running round 4 winner None fingerprint 904ddcf0
+status finished round 5 winner blue fingerprint b1ad7dc0
 same battle in Node: fingerprint b1ad7dc0
