@@ -3,6 +3,14 @@ name: Deploy Worker
 on:
   push:
     branches: [ main ]
+    # Push, който пипа САМО тези файлове, не качва mvr-proxy.
+    # Повод (17.12.2026): нов deploy-arena.yml за друг Worker неволно качи mvr-proxy.
+    # Ако push-ът съдържа и код (src/, patch_*.py), деплоят тръгва както преди.
+    # Промяна в самия deploy.yml също не деплойва — пусни го ръчно (workflow_dispatch).
+    paths-ignore:
+      - '.github/workflows/**'
+      - '**.txt'
+      - '**.md'
   workflow_dispatch:
 
 # Два бързи push-а един след друг пускат два ръна, които се блъскат по main.
