@@ -1,10 +1,10 @@
-== AI Workshop deploy Thu Dec 17 19:59:52 UTC 2026 ==
-workshop commit: 87d4aec
+== AI Workshop deploy Thu Dec 17 20:05:30 UTC 2026 ==
+workshop commit: 9ec0f83
 --- wrangler (tail) ---
 
  ⛅️ wrangler 4.175.0
 ────────────────────
-Total Upload: 23.04 KiB / gzip: 7.79 KiB
+Total Upload: 23.25 KiB / gzip: 7.88 KiB
 Your Worker has access to the following bindings:
 Binding                                                                     Resource                  
 env.GATE (Gate)                                                             Durable Object            
@@ -15,15 +15,15 @@ env.MAX_AI_CALLS_PER_DAY ("400")                                            Envi
 env.RATE_LIMIT_PER_MINUTE ("20")                                            Environment Variable      
 env.AGENT_MAX_STEPS ("5")                                                   Environment Variable      
 
-Uploaded ai-workshop (2.32 sec)
-Deployed ai-workshop triggers (1.43 sec)
+Uploaded ai-workshop (3.81 sec)
+Deployed ai-workshop triggers (0.67 sec)
   https://ai-workshop.mihov-emil.workers.dev
-Current Version ID: dc9e461f-a4eb-4d36-83a3-4ba3dce1e47d
+Current Version ID: 411c8e08-5c31-4d56-8774-adab80e5a4ad
 
 Cloudflare collects anonymous telemetry about your usage of Wrangler. Learn more at https://github.com/cloudflare/workers-sdk/tree/main/packages/wrangler/telemetry.md
 --- GET /api/health ---
 {"ok":true,"version":"1.0.0"}
 --- GET /api/status ---
-{"version":"1.0.0","models":["@cf/openai/gpt-oss-120b","@cf/meta/llama-4-scout-17b-16e-instruct","@cf/openai/gpt-oss-20b","@cf/google/gemma-4-26b-a4b-it","@cf/meta/llama-3.3-70b-instruct-fp8-fast","@cf/mistralai/mistral-small-3.1-24b-instruct","@cf/zai-org/glm-4.7-flash","@cf/ibm-granite/granite-4.0-h-micro"],"tools":["wikipedia","weather_history","weather_now","exchange_rate","on_this_day","github_search","tech_news","science_papers","calculator"],"today":{"aiCalls":18,"limit":400},"limits":{"aiCallsPerDay":400,"perMinute":20,"agentSteps":5}}
+{"version":"1.0.0","models":["@cf/openai/gpt-oss-120b","@cf/meta/llama-4-scout-17b-16e-instruct","@cf/openai/gpt-oss-20b","@cf/google/gemma-4-26b-a4b-it","@cf/meta/llama-3.3-70b-instruct-fp8-fast","@cf/mistralai/mistral-small-3.1-24b-instruct","@cf/zai-org/glm-4.7-flash","@cf/ibm-granite/granite-4.0-h-micro"],"tools":["wikipedia","weather_history","weather_now","exchange_rate","on_this_day","github_search","tech_news","science_papers","calculator"],"today":{"aiCalls":26,"limit":400},"limits":{"aiCallsPerDay":400,"perMinute":20,"agentSteps":5}}
 --- foreign origin (expect 403) ---
 403
