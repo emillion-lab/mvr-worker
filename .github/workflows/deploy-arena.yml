@@ -1,0 +1,85 @@
+name: Deploy AI Cyber Arena
+
+# Живее тук, защото CLOUDFLARE_API_TOKEN е тайна на това репо (както deploy-circo.yml).
+# Не пипа mvr-proxy — качва само Worker-а "ai-cyber-arena" с код от репото ai-cyber-arena (папка worker/).
+# Wrangler, а не суров CF API: Worker-ът има Durable Objects (SQLite) с миграции. Не ползва KV.
+# Кодът за достъп и админ токенът са само като SHA-256 във wrangler.jsonc — стойностите не минават оттук.
+# Ключовете ANTHROPIC_API_KEY / OPENAI_API_KEY се слагат ръчно като Worker secrets; deploy ги запазва.
+
+on:
+  push:
+    paths: ['.github/workflows/deploy-arena.yml']
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Fetch ai-cyber-arena (fresh clone)
+        run: |
+          git clone --depth 1 https://github.com/emillion-lab/ai-cyber-arena.git /tmp/arena
+          echo "arena at $(git -C /tmp/arena rev-parse --short HEAD)"
+
+      - name: Tests (no API keys needed)
+        working-directory: /tmp/arena
+        run: npm test 2>&1 | tail -n 12
+
+      - name: Deploy with wrangler
+        working-directory: /tmp/arena/worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: 74820d71c551391ce31d309c2fcb091c
+        run: |
+          set -o pipefail
+          npx --yes wrangler@4 deploy 2>&1 | tee /tmp/deploy.log
+
+      - name: Report
+        if: always()
+        run: |
+          R="arena-deploy-report.txt"
+          B="https://ai-cyber-arena.mihov-emil.workers.dev"
+          O="Origin: https://emillion-lab.github.io"
+          echo "== AI Cyber Arena deploy $(date -u) ==" > $R
+          echo "arena commit: $(git -C /tmp/arena rev-parse --short HEAD 2>/dev/null)" >> $R
+          echo "--- wrangler (tail) ---" >> $R
+          tail -n 25 /tmp/deploy.log >> $R 2>/dev/null || echo "no deploy log" >> $R
+          sleep 10
+          echo "--- GET /api/health ---" >> $R
+          curl -s "$B/api/health" -H "$O" | head -c 300 >> $R; echo "" >> $R
+          echo "--- GET /api/status ---" >> $R
+          curl -s "$B/api/status" -H "$O" | head -c 900 >> $R; echo "" >> $R
+          echo "--- foreign origin (expect 403) ---" >> $R
+          curl -s -o /dev/null -w "%{http_code}\n" "$B/api/status" -H "Origin: https://evil.example" >> $R
+          echo "--- real battle without access code (expect 400 not_configured or 401) ---" >> $R
+          curl -s -X POST "$B/api/battles" -H "$O" -H 'content-type: application/json' \
+            -d '{"rounds":5,"red":{"provider":"anthropic","model":"x"},"blue":{"provider":"demo","model":"alpha"}}' | head -c 200 >> $R; echo "" >> $R
+          echo "--- demo battle through the Worker (Durable Objects) ---" >> $R
+          C=$(curl -s -X POST "$B/api/battles" -H "$O" -H 'content-type: application/json' \
+            -d '{"rounds":5,"seed":"deploy-check","red":{"provider":"demo","model":"beta"},"blue":{"provider":"demo","model":"alpha"}}')
+          ID=$(echo "$C" | python3 -c 'import sys,json;print(json.load(sys.stdin).get("battleId",""))' 2>/dev/null)
+          TK=$(echo "$C" | python3 -c 'import sys,json;print(json.load(sys.stdin).get("token",""))' 2>/dev/null)
+          if [ -n "$ID" ]; then
+            for i in 1 2 3 4 5; do
+              curl -s -X POST "$B/api/battles/$ID/step" -H "$O" -H "X-Battle-Token: $TK" -H 'content-type: application/json' -d '{}' > /tmp/s.json
+            done
+            python3 -c "import json;d=json.load(open('/tmp/s.json'))['battle'];v=d['view'];print('status',d['status'],'round',v['round'],'winner',v['winner'],'fingerprint',v['fingerprint'])" >> $R 2>&1
+          else
+            echo "create failed: $(echo "$C" | head -c 200)" >> $R
+          fi
+          node -e "import('/tmp/arena/shared/runner.js').then(async r=>{const a=await import('/tmp/arena/shared/arena.js');console.log('same battle in Node: fingerprint',a.fingerprint(r.runDemoBattle({seed:'deploy-check',rounds:5},'beta','alpha')))})" >> $R 2>&1
+          cat $R
+          git config user.name "ci"
+          git config user.email "ci@emillion-lab"
+          git add $R
+          git commit -m "arena deploy report [skip ci]" || true
+          git pull --rebase --autostash || true
+          git push || true
