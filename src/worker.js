@@ -427,7 +427,7 @@ export default {
         const BOOL = ['ac','music','silent_ok','talk_ok','calm_ok','usb','streaming','petfriendly','childok','nosmoker','terminal','panoroof','legroom',
           'music_pop','music_chalga','music_rock','music_classical','music_jazz','music_electronic','music_chillout','music_lounge'];
         const TRI = ['airport','longdist','night','wheelchair'];
-        const LANGS = ['bg','en','ru','de','fr','tr','it','es'];
+        const LANGS = ['bg','en','ru','de','fr','tr','it','es','cs','ar','zh'];
         const src = (body.fields && typeof body.fields === 'object') ? body.fields : {};
         const out = {};
         for (const k of BOOL) if (typeof src[k] === 'boolean') out[k] = src[k];
