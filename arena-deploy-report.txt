@@ -1,0 +1,40 @@
+== AI Cyber Arena deploy Thu Dec 17 05:05:57 UTC 2026 ==
+arena commit: ac25e60
+--- wrangler (tail) ---
+env.AI_DISABLED ("false")                                                      Environment Variable      
+env.ACCESS_CODE_SHA256 ("29323196986bfcce6866bd695a3442cb3634f...")            Environment Variable      
+env.ADMIN_TOKEN_SHA256 ("1e4fceb68278097cfc56ff3ee246d0d35a8ef...")            Environment Variable      
+env.MAX_ROUNDS ("50")                                                          Environment Variable      
+env.MAX_TOKENS_PER_REQUEST ("1500")                                            Environment Variable      
+env.MAX_TOKENS_PER_BATTLE ("300000")                                           Environment Variable      
+env.MAX_TOKENS_PER_DAY ("2000000")                                             Environment Variable      
+env.MAX_COST_PER_BATTLE_USD ("2")                                              Environment Variable      
+env.MAX_COST_PER_DAY_USD ("10")                                                Environment Variable      
+env.MAX_BATTLE_MINUTES ("45")                                                  Environment Variable      
+env.MAX_REAL_BATTLES_PER_DAY ("40")                                            Environment Variable      
+env.RATE_LIMIT_PER_MINUTE ("60")                                               Environment Variable      
+env.REQUEST_TIMEOUT_MS ("45000")                                               Environment Variable      
+env.ANTHROPIC_MODELS ("")                                                      Environment Variable      
+env.OPENAI_MODELS ("")                                                         Environment Variable      
+env.DEFAULT_ANTHROPIC_MODEL ("")                                               Environment Variable      
+env.DEFAULT_OPENAI_MODEL ("")                                                  Environment Variable      
+env.PRICING_JSON ("{}")                                                        Environment Variable      
+
+Uploaded ai-cyber-arena (1.40 sec)
+Deployed ai-cyber-arena triggers (0.40 sec)
+  https://ai-cyber-arena.mihov-emil.workers.dev
+Current Version ID: e8a34e81-9bfa-4d7c-9505-189804e77f96
+
+Cloudflare collects anonymous telemetry about your usage of Wrangler. Learn more at https://github.com/cloudflare/workers-sdk/tree/main/packages/wrangler/telemetry.md
+--- GET /api/health ---
+{"ok":true,"version":"1.0.0"}
+--- GET /api/status ---
+error code: 1042
+
+--- foreign origin (expect 403) ---
+404
+--- real battle without access code (expect 400 not_configured or 401) ---
+{"error":"anthropic_not_configured"}
+--- demo battle through the Worker (Durable Objects) ---
+status running round 4 winner None fingerprint 904ddcf0
+same battle in Node: fingerprint b1ad7dc0
