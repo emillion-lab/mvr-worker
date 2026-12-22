@@ -1,8 +1,6 @@
-== AI Cyber Arena deploy Thu Dec 17 19:32:57 UTC 2026 ==
-arena commit: bd303ea
+== AI Cyber Arena deploy Tue Dec 22 17:18:23 UTC 2026 ==
+arena commit: eb07da4
 --- wrangler (tail) ---
-env.ADMIN_TOKEN_SHA256 ("1e4fceb68278097cfc56ff3ee246d0d35a8ef...")              Environment Variable      
-env.MAX_ROUNDS ("50")                                                            Environment Variable      
 env.MAX_TOKENS_PER_REQUEST ("1500")                                              Environment Variable      
 env.MAX_TOKENS_PER_BATTLE ("300000")                                             Environment Variable      
 env.MAX_TOKENS_PER_DAY ("2000000")                                               Environment Variable      
@@ -15,21 +13,23 @@ env.RATE_LIMIT_PER_MINUTE ("60")                                                
 env.REQUEST_TIMEOUT_MS ("45000")                                                 Environment Variable      
 env.ANTHROPIC_MODELS ("")                                                        Environment Variable      
 env.OPENAI_MODELS ("")                                                           Environment Variable      
+env.BGGPT_MODELS ("BgGPT-4-Q3.8-27B,BgGPT-4-G4-31B,bggpt...")                    Environment Variable      
+env.BGGPT_PUBLIC ("false")                                                       Environment Variable      
 env.WORKERS_AI_MODELS ("@cf/openai/gpt-oss-120b,@cf/meta/llam...")               Environment Variable      
 env.DEFAULT_ANTHROPIC_MODEL ("")                                                 Environment Variable      
 env.DEFAULT_OPENAI_MODEL ("")                                                    Environment Variable      
 env.PRICING_JSON ("{}")                                                          Environment Variable      
 
-Uploaded ai-cyber-arena (2.23 sec)
-Deployed ai-cyber-arena triggers (0.91 sec)
+Uploaded ai-cyber-arena (4.70 sec)
+Deployed ai-cyber-arena triggers (0.60 sec)
   https://ai-cyber-arena.mihov-emil.workers.dev
-Current Version ID: 075f3d25-096b-4008-8d06-0ffa37bcb91d
+Current Version ID: bef4bd0c-9427-4f4d-a6aa-8f221d45f0de
 
 Cloudflare collects anonymous telemetry about your usage of Wrangler. Learn more at https://github.com/cloudflare/workers-sdk/tree/main/packages/wrangler/telemetry.md
 --- GET /api/health ---
 {"ok":true,"version":"1.0.0"}
 --- GET /api/status ---
-{"version":"1.0.0","aiEnabled":true,"accessControl":true,"providers":{"anthropic":false,"openai":false,"workers-ai":true,"demo":true},"defaults":{"anthropic":"","openai":""},"limits":{"maxRounds":50,"maxTokensPerRequest":1500,"maxTokensPerBattle":300000,"maxTokensPerDay":2000000,"maxCostPerBattleUSD":2,"maxCostPerDayUSD":10,"maxBattleMinutes":45,"maxFreeAiRoundsPerDay":150,"rateLimitPerMinute":60,"pricingConfiguredFor":[]},"today":{"tokens":167302,"costUSD":0,"realBattles":12,"freeAiRounds":54}}
+{"version":"1.0.0","aiEnabled":true,"accessControl":true,"bggptPublic":false,"providers":{"anthropic":false,"openai":false,"workers-ai":true,"bggpt":false,"demo":true},"defaults":{"anthropic":"","openai":""},"limits":{"maxRounds":50,"maxTokensPerRequest":1500,"maxTokensPerBattle":300000,"maxTokensPerDay":2000000,"maxCostPerBattleUSD":2,"maxCostPerDayUSD":10,"maxBattleMinutes":45,"maxFreeAiRoundsPerDay":150,"rateLimitPerMinute":60,"pricingConfiguredFor":[]},"today":{"tokens":0,"costUSD":0,"realBattles":0,"freeAiRounds":0}}
 --- foreign origin (expect 403) ---
 403
 --- real battle without access code (expect 400 not_configured or 401) ---
