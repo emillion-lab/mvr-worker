@@ -1,5 +1,5 @@
-== AI Cyber Arena deploy Wed Dec 23 07:41:58 UTC 2026 ==
-arena commit: 184daa4
+== AI Cyber Arena deploy Wed Dec 23 07:51:00 UTC 2026 ==
+arena commit: 0d655f3
 --- wrangler (tail) ---
 env.MAX_TOKENS_PER_REQUEST ("1500")                                              Environment Variable      
 env.MAX_TOKENS_PER_BATTLE ("300000")                                             Environment Variable      
@@ -20,10 +20,10 @@ env.DEFAULT_ANTHROPIC_MODEL ("")                                                
 env.DEFAULT_OPENAI_MODEL ("")                                                    Environment Variable      
 env.PRICING_JSON ("{}")                                                          Environment Variable      
 
-Uploaded ai-cyber-arena (1.59 sec)
-Deployed ai-cyber-arena triggers (0.39 sec)
+Uploaded ai-cyber-arena (2.24 sec)
+Deployed ai-cyber-arena triggers (0.35 sec)
   https://ai-cyber-arena.mihov-emil.workers.dev
-Current Version ID: a2d99393-472e-438c-a508-ee5dfdb7b5ce
+Current Version ID: 0211c6cc-7246-47ee-bf92-7b56f978197a
 
 Cloudflare collects anonymous telemetry about your usage of Wrangler. Learn more at https://github.com/cloudflare/workers-sdk/tree/main/packages/wrangler/telemetry.md
 --- GET /api/health ---
