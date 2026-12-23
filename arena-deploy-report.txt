@@ -1,5 +1,5 @@
-== AI Cyber Arena deploy Wed Dec 23 08:01:54 UTC 2026 ==
-arena commit: 6ee6f99
+== AI Cyber Arena deploy Wed Dec 23 17:19:26 UTC 2026 ==
+arena commit: 178bdf3
 --- wrangler (tail) ---
 env.MAX_TOKENS_PER_REQUEST ("1500")                                              Environment Variable      
 env.MAX_TOKENS_PER_BATTLE ("300000")                                             Environment Variable      
@@ -20,16 +20,16 @@ env.DEFAULT_ANTHROPIC_MODEL ("")                                                
 env.DEFAULT_OPENAI_MODEL ("")                                                    Environment Variable      
 env.PRICING_JSON ("{}")                                                          Environment Variable      
 
-Uploaded ai-cyber-arena (3.60 sec)
-Deployed ai-cyber-arena triggers (0.83 sec)
+Uploaded ai-cyber-arena (3.11 sec)
+Deployed ai-cyber-arena triggers (0.40 sec)
   https://ai-cyber-arena.mihov-emil.workers.dev
-Current Version ID: 8b8060fb-ce42-4c7c-beff-42bfb233cb7b
+Current Version ID: 146c35f2-28ed-42b2-a973-8df018bd50bf
 
 Cloudflare collects anonymous telemetry about your usage of Wrangler. Learn more at https://github.com/cloudflare/workers-sdk/tree/main/packages/wrangler/telemetry.md
 --- GET /api/health ---
 {"ok":true,"version":"1.0.0"}
 --- GET /api/status ---
-{"version":"1.0.0","aiEnabled":true,"accessControl":true,"bggptPublic":false,"providers":{"anthropic":false,"openai":false,"workers-ai":true,"bggpt":false,"demo":true},"defaults":{"anthropic":"","openai":""},"limits":{"maxRounds":50,"maxTokensPerRequest":1500,"maxTokensPerBattle":300000,"maxTokensPerDay":2000000,"maxCostPerBattleUSD":2,"maxCostPerDayUSD":10,"maxBattleMinutes":45,"maxFreeAiRoundsPerDay":150,"rateLimitPerMinute":60,"pricingConfiguredFor":[]},"today":{"tokens":10258,"costUSD":0,"realBattles":1,"freeAiRounds":10}}
+{"version":"1.0.0","aiEnabled":true,"accessControl":true,"bggptPublic":false,"providers":{"anthropic":false,"openai":false,"workers-ai":true,"bggpt":false,"demo":true},"defaults":{"anthropic":"","openai":""},"limits":{"maxRounds":50,"maxTokensPerRequest":1500,"maxTokensPerBattle":300000,"maxTokensPerDay":2000000,"maxCostPerBattleUSD":2,"maxCostPerDayUSD":10,"maxBattleMinutes":45,"maxFreeAiRoundsPerDay":150,"rateLimitPerMinute":60,"pricingConfiguredFor":[]},"today":{"tokens":47657,"costUSD":0,"realBattles":5,"freeAiRounds":41}}
 --- foreign origin (expect 403) ---
 403
 --- real battle without access code (expect 400 not_configured or 401) ---
