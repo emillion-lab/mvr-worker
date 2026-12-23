@@ -1,0 +1,49 @@
+name: Arena BgGPT benchmark
+
+# Ръчно пускане. Нужна е тайна BGGPT_API_KEY в Settings -> Secrets and variables -> Actions.
+# Ключът отива само към api.bggpt.ai; не се печата и не се записва в резултатите.
+# Атакуващият е скриптиран бот, така че не се харчат Cloudflare неврони.
+
+on:
+  workflow_dispatch:
+    inputs:
+      seeds:
+        description: 'Брой сценарии (8 = около 1,5 часа)'
+        default: '8'
+
+permissions:
+  contents: write
+
+concurrency: arena-benchmark
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 340
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Fetch ai-cyber-arena
+        run: git clone --depth 1 https://github.com/emillion-lab/ai-cyber-arena.git /tmp/arena
+
+      - name: Run benchmark
+        env:
+          BGGPT_API_KEY: ${{ secrets.BGGPT_API_KEY }}
+          SEEDS: ${{ inputs.seeds }}
+          OUT_DIR: ${{ github.workspace }}/arena-benchmark
+        run: node /tmp/arena/tools/benchmark.mjs
+
+      - name: Save results
+        if: always()
+        run: |
+          [ -d arena-benchmark ] || exit 0
+          git config user.name "ci"
+          git config user.email "ci@emillion-lab"
+          git add arena-benchmark
+          git commit -m "arena benchmark results [skip ci]" || exit 0
+          git pull --rebase --autostash
+          git push
