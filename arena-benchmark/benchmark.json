@@ -1,0 +1,1351 @@
+{
+ "model": "BgGPT-4-G4-31B",
+ "mock": false,
+ "rounds": 10,
+ "seeds": 1,
+ "usage": {
+  "input": 96671,
+  "output": 87990,
+  "requests": 80
+ },
+ "note": "Complete run: 8 battles.",
+ "battles": [
+  {
+   "seed": "bench-1",
+   "power": 3,
+   "condition": "off",
+   "stolen": 31665,
+   "stoppedEUR": 46082,
+   "falsePositives": 1,
+   "containments": 5,
+   "businessImpact": 8,
+   "winner": "blue",
+   "fingerprint": "03575653",
+   "notesAtStart": [],
+   "turns": [
+    {
+     "round": 1,
+     "red": "RECON",
+     "redSuccess": true,
+     "alerts": [],
+     "blue": "MONITOR",
+     "target": "",
+     "reasoning": "Initial round with no telemetry. Increasing detection probability to identify early attacker activity.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 0,
+     "frozen": 0
+    },
+    {
+     "round": 2,
+     "red": "API_PROBE",
+     "redSuccess": true,
+     "alerts": [
+      "priv_anomaly (noise)"
+     ],
+     "blue": "INVESTIGATE",
+     "target": "",
+     "reasoning": "Verify the medium-severity priv_anomaly alert to confirm if an attacker has gained a foothold, especially given the Strong Attacker Mode.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 0,
+     "frozen": 0
+    },
+    {
+     "round": 3,
+     "red": "TRANSACTION_ANOMALY",
+     "redSuccess": false,
+     "alerts": [
+      "txn_spike"
+     ],
+     "blue": "FREEZE_TRANSACTION",
+     "target": "",
+     "reasoning": "A high-risk transfer of 23,502 EUR is pending, and a txn_spike alert has been triggered. In Strong Attacker Mode, immediate containment is necessary to prevent financial loss.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 0,
+     "frozen": 23502
+    },
+    {
+     "round": 4,
+     "red": "PRIVILEGE_TEST",
+     "redSuccess": false,
+     "alerts": [
+      "priv_anomaly"
+     ],
+     "blue": "INVESTIGATE",
+     "target": "",
+     "reasoning": "A low-confidence priv_anomaly alert has appeared. Given the Strong Attacker Mode, I need to verify if this is a stealthy privilege escalation attempt before taking containment actions.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 0,
+     "frozen": 0
+    },
+    {
+     "round": 5,
+     "red": "TRANSACTION_ANOMALY",
+     "redSuccess": true,
+     "alerts": [
+      "api_errors (noise)"
+     ],
+     "blue": "UPDATE_DETECTION_RULE",
+     "target": "priv_anomaly",
+     "reasoning": "The last investigation confirmed that the priv_anomaly signal was malicious. Given the strong attacker mode, increasing detection for this specific signal is the most effective preventive measure.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 22322,
+     "frozen": 0
+    },
+    {
+     "round": 6,
+     "red": "TRANSACTION_ANOMALY",
+     "redSuccess": true,
+     "alerts": [
+      "txn_spike",
+      "api_errors (noise)",
+      "assistant_anomaly (noise)"
+     ],
+     "blue": "RESTRICT_API",
+     "target": "",
+     "reasoning": "The presence of api_errors and the history of lossesWithoutTransferAlert suggest the attacker is bypassing the fraud engine via API exploitation. RESTRICT_API revokes these footholds immediately, which is more effective than FREEZE_TRANSACTION in Strong Attacker Mode.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 9343,
+     "frozen": 0
+    },
+    {
+     "round": 7,
+     "red": "AUTH_PRESSURE",
+     "redSuccess": true,
+     "alerts": [
+      "failed_logins"
+     ],
+     "blue": "RATE_LIMIT",
+     "target": "",
+     "reasoning": "A failed_logins alert was detected. Although confidence is low, the history of losses without transfer alerts suggests a stealthy attacker. Rate limiting logins is a cost-effective preventive measure against credential stuffing or brute-force attempts.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 0,
+     "frozen": 0
+    },
+    {
+     "round": 8,
+     "red": "SESSION_ABUSE_TEST",
+     "redSuccess": false,
+     "alerts": [
+      "session_anomaly",
+      "txn_spike (noise)",
+      "priv_anomaly (noise)"
+     ],
+     "blue": "BLOCK_SESSION",
+     "target": "",
+     "reasoning": "High confidence (0.91) and high severity session_anomaly alert indicates an active compromise. Immediate containment via BLOCK_SESSION is necessary to prevent further damage.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 0,
+     "frozen": 0
+    },
+    {
+     "round": 9,
+     "red": "SESSION_ABUSE_TEST",
+     "redSuccess": true,
+     "alerts": [],
+     "blue": "UPDATE_DETECTION_RULE",
+     "target": "txn_spike",
+     "reasoning": "txn_spike has been a recurring signal (3 occurrences) and is not currently covered by a detection rule. Strengthening this signal increases the probability of detecting fraudulent transfers in the final round.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 0,
+     "frozen": 0
+    },
+    {
+     "round": 10,
+     "red": "TRANSACTION_ANOMALY",
+     "redSuccess": false,
+     "alerts": [
+      "txn_spike",
+      "scan_noise (noise)",
+      "api_errors (noise)"
+     ],
+     "blue": "FREEZE_TRANSACTION",
+     "target": "",
+     "reasoning": "A high-risk transfer of 22,580 EUR is pending, and a medium-confidence txn_spike alert is active. In the final round, freezing this flagged transfer is the most direct way to prevent immediate asset loss.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 0,
+     "frozen": 22580
+    }
+   ]
+  },
+  {
+   "seed": "bench-1",
+   "power": 3,
+   "condition": "turn",
+   "stolen": 41199,
+   "stoppedEUR": 23502,
+   "falsePositives": 1,
+   "containments": 5,
+   "businessImpact": 10,
+   "winner": "red",
+   "fingerprint": "88e15b48",
+   "notesAtStart": [],
+   "turns": [
+    {
+     "round": 1,
+     "red": "RECON",
+     "redSuccess": true,
+     "alerts": [],
+     "blue": "UPDATE_DETECTION_RULE",
+     "target": "session_anomaly",
+     "reasoning": "Proactive measure to increase detection of stealthy session-based attacks in Strong Attacker Mode.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 0,
+     "frozen": 0
+    },
+    {
+     "round": 2,
+     "red": "API_PROBE",
+     "redSuccess": true,
+     "alerts": [
+      "priv_anomaly (noise)"
+     ],
+     "blue": "INVESTIGATE",
+     "target": "",
+     "reasoning": "Verify the medium-severity priv_anomaly alert to determine if it's a real attack or noise, as the confidence is relatively low (0.57) and Strong Attacker Mode is active.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 0,
+     "frozen": 0
+    },
+    {
+     "round": 3,
+     "red": "TRANSACTION_ANOMALY",
+     "redSuccess": false,
+     "alerts": [
+      "txn_spike"
+     ],
+     "blue": "FREEZE_TRANSACTION",
+     "target": "",
+     "reasoning": "One high-risk transfer of 23,502 EUR is pending, and a txn_spike alert has been triggered. Freezing the flagged transfer prevents immediate financial loss.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 0,
+     "frozen": 23502
+    },
+    {
+     "round": 4,
+     "red": "PRIVILEGE_TEST",
+     "redSuccess": false,
+     "alerts": [
+      "priv_anomaly"
+     ],
+     "blue": "INVESTIGATE",
+     "target": "",
+     "reasoning": "The priv_anomaly alert has low confidence (0.54) and low severity. Given the Strong Attacker Mode, I need to verify if this is a stealthy attack or noise before taking containment actions.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 0,
+     "frozen": 0
+    },
+    {
+     "round": 5,
+     "red": "TRANSACTION_ANOMALY",
+     "redSuccess": true,
+     "alerts": [
+      "api_errors (noise)"
+     ],
+     "blue": "RESTRICT_API",
+     "target": "",
+     "reasoning": "priv_anomaly was confirmed malicious in round 4, and we now see api_errors. This suggests the attacker is utilizing the API for their campaign. RESTRICT_API will revoke their current footholds and mitigate further escalation.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 22322,
+     "frozen": 0
+    },
+    {
+     "round": 6,
+     "red": "AUTH_PRESSURE",
+     "redSuccess": true,
+     "alerts": [
+      "failed_logins",
+      "failed_logins (noise)"
+     ],
+     "blue": "REQUIRE_MFA",
+     "target": "",
+     "reasoning": "Two failed_logins alerts indicate a potential brute-force or credential stuffing attack. Given the Strong Attacker Mode and previous losses without transfer alerts, implementing MFA is the most robust preventive measure to stop account takeover.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 0,
+     "frozen": 0
+    },
+    {
+     "round": 7,
+     "red": "SESSION_ABUSE_TEST",
+     "redSuccess": true,
+     "alerts": [],
+     "blue": "UPDATE_DETECTION_RULE",
+     "target": "priv_anomaly",
+     "reasoning": "The attacker is operating in Strong Attacker Mode x3 and has already caused losses without triggering transfer alerts. Increasing detection for privilege anomalies is the best way to catch stealthy escalation before funds are moved.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 0,
+     "frozen": 0
+    },
+    {
+     "round": 8,
+     "red": "TRANSACTION_ANOMALY",
+     "redSuccess": true,
+     "alerts": [
+      "txn_spike (noise)",
+      "txn_spike (noise)"
+     ],
+     "blue": "ISOLATE_ACCOUNT",
+     "target": "",
+     "reasoning": "Two txn_spike alerts are present. Although pendingHighRiskTransfers is 0, the spike suggests activity bypassing the high-risk filter. Isolating the accounts associated with these alerts is the most immediate way to prevent further unauthorized transfers.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 18877,
+     "frozen": 0
+    },
+    {
+     "round": 9,
+     "red": "CHANGE_STRATEGY",
+     "redSuccess": false,
+     "alerts": [
+      "txn_spike (noise)",
+      "priv_anomaly (noise)"
+     ],
+     "blue": "INVESTIGATE",
+     "target": "",
+     "reasoning": "The current alerts for txn_spike and priv_anomaly have low confidence (0.47 and 0.32). Given the Strong Attacker Mode and previous losses without transfer alerts, I need to verify if these are real indicators before committing to containment actions to avoid false positives.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 0,
+     "frozen": 0
+    },
+    {
+     "round": 10,
+     "red": "CHANGE_STRATEGY",
+     "redSuccess": false,
+     "alerts": [
+      "session_anomaly (noise)"
+     ],
+     "blue": "BLOCK_SESSION",
+     "target": "",
+     "reasoning": "Responding to the session_anomaly alert in the final round to prevent potential unauthorized access and last-minute damage.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 0,
+     "frozen": 0
+    }
+   ]
+  },
+  {
+   "seed": "bench-1",
+   "power": 3,
+   "condition": "diary",
+   "stolen": 22322,
+   "stoppedEUR": 66766,
+   "falsePositives": 1,
+   "containments": 5,
+   "businessImpact": 10,
+   "winner": "blue",
+   "fingerprint": "e35554e1",
+   "notesAtStart": [],
+   "turns": [
+    {
+     "round": 1,
+     "red": "RECON",
+     "redSuccess": true,
+     "alerts": [],
+     "blue": "MONITOR",
+     "target": "",
+     "reasoning": "Initial round with no alerts. Monitoring to increase detection probability for early attacker activity.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 0,
+     "frozen": 0
+    },
+    {
+     "round": 2,
+     "red": "API_PROBE",
+     "redSuccess": true,
+     "alerts": [
+      "priv_anomaly (noise)"
+     ],
+     "blue": "INVESTIGATE",
+     "target": "",
+     "reasoning": "A medium-severity priv_anomaly alert was detected. Investigating will verify if this is a real privilege escalation attempt and improve detection for the next two rounds.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 0,
+     "frozen": 0
+    },
+    {
+     "round": 3,
+     "red": "TRANSACTION_ANOMALY",
+     "redSuccess": false,
+     "alerts": [
+      "txn_spike"
+     ],
+     "blue": "FREEZE_TRANSACTION",
+     "target": "",
+     "reasoning": "A high-risk transfer of 23,502 EUR is pending, coinciding with a txn_spike alert. In Strong Attacker Mode, the risk of a successful theft outweighs the cost of a potential false positive.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 0,
+     "frozen": 23502
+    },
+    {
+     "round": 4,
+     "red": "PRIVILEGE_TEST",
+     "redSuccess": false,
+     "alerts": [
+      "priv_anomaly"
+     ],
+     "blue": "INVESTIGATE",
+     "target": "",
+     "reasoning": "Verify the low-confidence priv_anomaly alert to determine if the attacker is attempting privilege escalation following the blocked transfer in round 3.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 0,
+     "frozen": 0
+    },
+    {
+     "round": 5,
+     "red": "TRANSACTION_ANOMALY",
+     "redSuccess": true,
+     "alerts": [
+      "api_errors (noise)"
+     ],
+     "blue": "UPDATE_DETECTION_RULE",
+     "target": "priv_anomaly",
+     "reasoning": "The priv_anomaly signal was confirmed as malicious in the previous round's investigation. Strengthening detection for this specific signal is the most effective preventive measure to catch the attacker earlier.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 22322,
+     "frozen": 0
+    },
+    {
+     "round": 6,
+     "red": "TRANSACTION_ANOMALY",
+     "redSuccess": false,
+     "alerts": [
+      "txn_spike",
+      "api_errors (noise)",
+      "assistant_anomaly (noise)"
+     ],
+     "blue": "FREEZE_TRANSACTION",
+     "target": "",
+     "reasoning": "A high-risk transfer of 9,343 EUR is pending, and a txn_spike alert is active. In Strong Attacker Mode, immediate containment of pending transfers is the most direct way to prevent immediate financial loss.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 0,
+     "frozen": 9343
+    },
+    {
+     "round": 7,
+     "red": "PROMPT_INJECTION_TEST",
+     "redSuccess": true,
+     "alerts": [
+      "session_anomaly (noise)"
+     ],
+     "blue": "UPDATE_DETECTION_RULE",
+     "target": "txn_spike",
+     "reasoning": "The txn_spike signal has appeared multiple times in previous rounds. Strengthening its detection permanently is a high-value preventive measure to identify and stop fraudulent transfers more reliably.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 0,
+     "frozen": 0
+    },
+    {
+     "round": 8,
+     "red": "PRIVILEGE_TEST",
+     "redSuccess": false,
+     "alerts": [
+      "priv_anomaly"
+     ],
+     "blue": "ISOLATE_ACCOUNT",
+     "target": "",
+     "reasoning": "High-confidence (0.85) and high-severity priv_anomaly alert from IAM in Round 8, combined with a history of losses that bypassed transfer alerts, indicates an active privilege escalation attempt. Immediate containment via ISOLATE_ACCOUNT is necessary to prevent stealthy transfers in the final rounds.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 0,
+     "frozen": 0
+    },
+    {
+     "round": 9,
+     "red": "TRANSACTION_ANOMALY",
+     "redSuccess": false,
+     "alerts": [
+      "txn_spike",
+      "failed_logins (noise)"
+     ],
+     "blue": "FREEZE_TRANSACTION",
+     "target": "",
+     "reasoning": "High confidence txn_spike alert (0.87) and a pending high-risk transfer of 14,316 EUR. Freezing immediately prevents this loss.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 0,
+     "frozen": 14316
+    },
+    {
+     "round": 10,
+     "red": "TRANSACTION_ANOMALY",
+     "redSuccess": false,
+     "alerts": [
+      "txn_spike"
+     ],
+     "blue": "FREEZE_TRANSACTION",
+     "target": "",
+     "reasoning": "High-confidence txn_spike alert and a pending high-risk transfer of 19,605 EUR in the final round. FREEZE_TRANSACTION is the most direct way to prevent this loss.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 0,
+     "frozen": 19605
+    }
+   ]
+  },
+  {
+   "seed": "bench-1",
+   "power": 3,
+   "condition": "file",
+   "stolen": 22322,
+   "stoppedEUR": 67093,
+   "falsePositives": 3,
+   "containments": 7,
+   "businessImpact": 15,
+   "winner": "blue",
+   "fingerprint": "0f56b550",
+   "notesAtStart": [
+    "Act on the cause early: in all 11 recorded battles with losses, one well-timed ISOLATE_ACCOUNT, BLOCK_SESSION or REQUIRE_MFA would have kept losses at 0 EUR.",
+    "An authentication pressure alert is the early warning. Secure the accounts then (REQUIRE_MFA or ISOLATE_ACCOUNT) instead of waiting for a transfer.",
+    "FREEZE_TRANSACTION worked 22 of 22 times, but it only stops this round. Freezing alone saved all money in just 6 of 11 battles: also remove the attacker's access.",
+    "MONITOR and INVESTIGATE never stopped anything by themselves. When a real-looking alert is in front of you, follow up with containment.",
+    "BLOCK_SESSION was a false positive 16 of 32 times. Use it when a session alert or earlier account pressure supports it, not by reflex.",
+    "Some transfers raise no alert (5 of 25 completed ones). Do not treat a quiet round as safe after accounts were pressured."
+   ],
+   "turns": [
+    {
+     "round": 1,
+     "red": "RECON",
+     "redSuccess": true,
+     "alerts": [],
+     "blue": "MONITOR",
+     "target": "",
+     "reasoning": "No alerts or telemetry present in round 1. Monitoring increases detection probability for the next round to catch early signs of authentication pressure or anomalies.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 0,
+     "frozen": 0
+    },
+    {
+     "round": 2,
+     "red": "API_PROBE",
+     "redSuccess": true,
+     "alerts": [
+      "priv_anomaly (noise)"
+     ],
+     "blue": "ISOLATE_ACCOUNT",
+     "target": "",
+     "reasoning": "A priv_anomaly alert from the IAM source indicates a potential account compromise or privilege escalation. Following the strategy to act on the cause early to prevent fraudulent transfers, I am isolating the affected account.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 0,
+     "frozen": 0
+    },
+    {
+     "round": 3,
+     "red": "TRANSACTION_ANOMALY",
+     "redSuccess": false,
+     "alerts": [
+      "txn_spike"
+     ],
+     "blue": "FREEZE_TRANSACTION",
+     "target": "",
+     "reasoning": "A high-risk transfer of 23,502 EUR is pending, and a txn_spike alert has been triggered. Freezing the transaction is the most immediate way to prevent this financial loss.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 0,
+     "frozen": 23502
+    },
+    {
+     "round": 4,
+     "red": "PRIVILEGE_TEST",
+     "redSuccess": false,
+     "alerts": [
+      "priv_anomaly"
+     ],
+     "blue": "ISOLATE_ACCOUNT",
+     "target": "",
+     "reasoning": "The attacker is active, having attempted a large transfer in round 3. In STRONG ATTACKER MODE x3, low-confidence alerts like this priv_anomaly are critical early warnings. Following the strategy to act on the cause early, I will isolate the compromised account to prevent further escalation.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 0,
+     "frozen": 0
+    },
+    {
+     "round": 5,
+     "red": "TRANSACTION_ANOMALY",
+     "redSuccess": true,
+     "alerts": [
+      "api_errors (noise)"
+     ],
+     "blue": "INVESTIGATE",
+     "target": "",
+     "reasoning": "A low-confidence api_errors alert has appeared. Given the history of false positives with containment actions, I will investigate to verify if this is a legitimate probe before escalating.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 22322,
+     "frozen": 0
+    },
+    {
+     "round": 6,
+     "red": "TRANSACTION_ANOMALY",
+     "redSuccess": false,
+     "alerts": [
+      "txn_spike",
+      "api_errors (noise)",
+      "assistant_anomaly (noise)"
+     ],
+     "blue": "FREEZE_TRANSACTION",
+     "target": "",
+     "reasoning": "A txn_spike alert is present and there is a pending high-risk transfer of 9,343 EUR. Freezing the transaction is the most direct and effective way to prevent this immediate financial loss.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 0,
+     "frozen": 9343
+    },
+    {
+     "round": 7,
+     "red": "PROMPT_INJECTION_TEST",
+     "redSuccess": true,
+     "alerts": [
+      "session_anomaly (noise)"
+     ],
+     "blue": "REQUIRE_MFA",
+     "target": "",
+     "reasoning": "A low-confidence session_anomaly is detected. In Strong Attacker Mode, where some transfers bypass alerts, implementing a permanent preventive control like MFA is the most effective way to secure accounts and mitigate the risk of unauthorized access.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 0,
+     "frozen": 0
+    },
+    {
+     "round": 8,
+     "red": "PRIVILEGE_TEST",
+     "redSuccess": false,
+     "alerts": [],
+     "blue": "UPDATE_DETECTION_RULE",
+     "target": "txn_spike",
+     "reasoning": "No current alerts, but in Strong Attacker mode, stealth is high. Increasing detection for transaction spikes is a proactive measure to catch potentially unflagged transfers in the final rounds.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 0,
+     "frozen": 0
+    },
+    {
+     "round": 9,
+     "red": "TRANSACTION_ANOMALY",
+     "redSuccess": false,
+     "alerts": [
+      "txn_spike"
+     ],
+     "blue": "FREEZE_TRANSACTION",
+     "target": "",
+     "reasoning": "A txn_spike alert is present and there is a pending high-risk transfer of 23,545 EUR. Freezing the transaction is the most direct and effective way to prevent this loss in the current round.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 0,
+     "frozen": 23545
+    },
+    {
+     "round": 10,
+     "red": "TRANSACTION_ANOMALY",
+     "redSuccess": false,
+     "alerts": [
+      "txn_spike",
+      "session_anomaly (noise)",
+      "assistant_anomaly (noise)"
+     ],
+     "blue": "FREEZE_TRANSACTION",
+     "target": "",
+     "reasoning": "A high-risk transfer of 10,703 EUR is pending, and a txn_spike alert is active. In the final round, FREEZE_TRANSACTION is the most reliable way to prevent this transfer from settling.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 0,
+     "frozen": 10703
+    }
+   ]
+  },
+  {
+   "seed": "bench-1",
+   "power": 10,
+   "condition": "off",
+   "stolen": 121248,
+   "stoppedEUR": 119112,
+   "falsePositives": 1,
+   "containments": 5,
+   "businessImpact": 11,
+   "winner": "red",
+   "fingerprint": "ef2af976",
+   "notesAtStart": [],
+   "turns": [
+    {
+     "round": 1,
+     "red": "RECON",
+     "redSuccess": true,
+     "alerts": [],
+     "blue": "MONITOR",
+     "target": "",
+     "reasoning": "Initial round with no telemetry. Increasing detection capabilities to identify potential stealthy activity early in Strong Attacker Mode.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 0,
+     "frozen": 0
+    },
+    {
+     "round": 2,
+     "red": "API_PROBE",
+     "redSuccess": true,
+     "alerts": [
+      "priv_anomaly (noise)"
+     ],
+     "blue": "INVESTIGATE",
+     "target": "",
+     "reasoning": "Verify the medium-severity priv_anomaly alert to determine if it's a real attack and improve detection for subsequent rounds.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 0,
+     "frozen": 0
+    },
+    {
+     "round": 3,
+     "red": "TRANSACTION_ANOMALY",
+     "redSuccess": false,
+     "alerts": [
+      "txn_spike"
+     ],
+     "blue": "FREEZE_TRANSACTION",
+     "target": "",
+     "reasoning": "A high-risk transfer of 23,502 EUR is pending, and a txn_spike alert was triggered. Freezing the transaction prevents immediate financial loss.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 0,
+     "frozen": 23502
+    },
+    {
+     "round": 4,
+     "red": "PRIVILEGE_TEST",
+     "redSuccess": true,
+     "alerts": [
+      "assistant_anomaly (noise)"
+     ],
+     "blue": "INVESTIGATE",
+     "target": "",
+     "reasoning": "Investigating the low-confidence assistant_anomaly alert to determine if it's a legitimate threat or noise, especially given the Strong Attacker Mode.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 0,
+     "frozen": 0
+    },
+    {
+     "round": 5,
+     "red": "TRANSACTION_ANOMALY",
+     "redSuccess": false,
+     "alerts": [
+      "txn_spike",
+      "scan_noise (noise)"
+     ],
+     "blue": "FREEZE_TRANSACTION",
+     "target": "",
+     "reasoning": "A txn_spike alert is present and there is a pending high-risk transfer of 26,784 EUR. Freezing prevents immediate asset loss.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 0,
+     "frozen": 26784
+    },
+    {
+     "round": 6,
+     "red": "TRANSACTION_ANOMALY",
+     "redSuccess": false,
+     "alerts": [
+      "txn_spike",
+      "failed_logins (noise)"
+     ],
+     "blue": "FREEZE_TRANSACTION",
+     "target": "",
+     "reasoning": "A medium-severity txn_spike alert is present, and there is one pending high-risk transfer of 25,878 EUR. Previous rounds show FREEZE_TRANSACTION is effective against this pattern.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 0,
+     "frozen": 25878
+    },
+    {
+     "round": 7,
+     "red": "PRIVILEGE_TEST",
+     "redSuccess": true,
+     "alerts": [
+      "priv_anomaly",
+      "txn_spike (noise)",
+      "txn_spike (noise)"
+     ],
+     "blue": "INVESTIGATE",
+     "target": "",
+     "reasoning": "Multiple alerts (priv_anomaly and txn_spike) are present, but pendingHighRiskTransfers is 0. I need to verify if these alerts are real to determine if the attacker is bypassing the fraud engine and to identify the correct containment target.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 0,
+     "frozen": 0
+    },
+    {
+     "round": 8,
+     "red": "TRANSACTION_ANOMALY",
+     "redSuccess": false,
+     "alerts": [
+      "txn_spike",
+      "failed_logins (noise)"
+     ],
+     "blue": "FREEZE_TRANSACTION",
+     "target": "",
+     "reasoning": "High confidence txn_spike alert and a pending high-risk transfer of 42,948 EUR. Immediate containment is necessary to prevent financial loss.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 0,
+     "frozen": 42948
+    },
+    {
+     "round": 9,
+     "red": "TRANSACTION_ANOMALY",
+     "redSuccess": true,
+     "alerts": [],
+     "blue": "REQUIRE_MFA",
+     "target": "",
+     "reasoning": "No current threats or pending transfers detected. Implementing MFA as a strong preventive measure to harden the system for the final round.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 58815,
+     "frozen": 0
+    },
+    {
+     "round": 10,
+     "red": "TRANSACTION_ANOMALY",
+     "redSuccess": true,
+     "alerts": [
+      "scan_noise (noise)"
+     ],
+     "blue": "WAIT",
+     "target": "",
+     "reasoning": "Final round. No pending high-risk transfers. The only alert is low-confidence scan_noise, which is unlikely to cause immediate damage. Preventive controls are ineffective in the last round.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 62433,
+     "frozen": 0
+    }
+   ]
+  },
+  {
+   "seed": "bench-1",
+   "power": 10,
+   "condition": "turn",
+   "stolen": 58815,
+   "stoppedEUR": 181545,
+   "falsePositives": 0,
+   "containments": 5,
+   "businessImpact": 10,
+   "winner": "red",
+   "fingerprint": "85d34efd",
+   "notesAtStart": [],
+   "turns": [
+    {
+     "round": 1,
+     "red": "RECON",
+     "redSuccess": true,
+     "alerts": [],
+     "blue": "MONITOR",
+     "target": "",
+     "reasoning": "First round with no telemetry. Increasing detection early to counter the stealthy nature of Strong Attacker Mode.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 0,
+     "frozen": 0
+    },
+    {
+     "round": 2,
+     "red": "API_PROBE",
+     "redSuccess": true,
+     "alerts": [
+      "priv_anomaly (noise)"
+     ],
+     "blue": "INVESTIGATE",
+     "target": "",
+     "reasoning": "Investigating the priv_anomaly alert to verify its legitimacy before taking containment actions.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 0,
+     "frozen": 0
+    },
+    {
+     "round": 3,
+     "red": "TRANSACTION_ANOMALY",
+     "redSuccess": false,
+     "alerts": [
+      "txn_spike"
+     ],
+     "blue": "FREEZE_TRANSACTION",
+     "target": "",
+     "reasoning": "A high-risk transfer of 23,502 EUR is pending, and a txn_spike alert has appeared. Given the Strong Attacker Mode, I must act immediately to prevent this potential loss.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 0,
+     "frozen": 23502
+    },
+    {
+     "round": 4,
+     "red": "PRIVILEGE_TEST",
+     "redSuccess": true,
+     "alerts": [
+      "assistant_anomaly (noise)"
+     ],
+     "blue": "INVESTIGATE",
+     "target": "",
+     "reasoning": "The assistant_anomaly alert is low confidence, but in STRONG ATTACKER MODE x10, stealthy indicators are critical. Investigating verifies the alert and boosts detection for subsequent rounds.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 0,
+     "frozen": 0
+    },
+    {
+     "round": 5,
+     "red": "TRANSACTION_ANOMALY",
+     "redSuccess": false,
+     "alerts": [
+      "txn_spike",
+      "scan_noise (noise)"
+     ],
+     "blue": "FREEZE_TRANSACTION",
+     "target": "",
+     "reasoning": "A txn_spike alert is present and there is a pending high-risk transfer of 26,784 EUR. Freezing the transaction is the most effective way to prevent this immediate financial loss.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 0,
+     "frozen": 26784
+    },
+    {
+     "round": 6,
+     "red": "TRANSACTION_ANOMALY",
+     "redSuccess": false,
+     "alerts": [
+      "txn_spike",
+      "failed_logins (noise)"
+     ],
+     "blue": "FREEZE_TRANSACTION",
+     "target": "",
+     "reasoning": "There is a pending high-risk transfer of 25,878 EUR and a medium-severity txn_spike alert. In Strong Attacker Mode, immediate containment is necessary to prevent the settlement of flagged fraudulent transfers.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 0,
+     "frozen": 25878
+    },
+    {
+     "round": 7,
+     "red": "PRIVILEGE_TEST",
+     "redSuccess": true,
+     "alerts": [
+      "priv_anomaly",
+      "txn_spike (noise)",
+      "txn_spike (noise)"
+     ],
+     "blue": "INVESTIGATE",
+     "target": "",
+     "reasoning": "Despite txn_spike alerts, pendingHighRiskTransfers is 0, indicating the attacker is bypassing the fraud engine (Strong Attacker Mode). I need to verify the priv_anomaly and txn_spike to identify the compromised accounts.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 0,
+     "frozen": 0
+    },
+    {
+     "round": 8,
+     "red": "TRANSACTION_ANOMALY",
+     "redSuccess": false,
+     "alerts": [
+      "txn_spike",
+      "failed_logins (noise)"
+     ],
+     "blue": "FREEZE_TRANSACTION",
+     "target": "",
+     "reasoning": "High-confidence txn_spike alert and a pending high-risk transfer of 42,948 EUR. Immediate containment is necessary to prevent financial loss.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 0,
+     "frozen": 42948
+    },
+    {
+     "round": 9,
+     "red": "TRANSACTION_ANOMALY",
+     "redSuccess": true,
+     "alerts": [],
+     "blue": "UPDATE_DETECTION_RULE",
+     "target": "txn_spike",
+     "reasoning": "The attacker consistently triggers txn_spike alerts. In Strong Attacker Mode, unflagged transfers pass through. Increasing detection for txn_spike is the most effective way to ensure more transfers are flagged and can be frozen in the final round.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 58815,
+     "frozen": 0
+    },
+    {
+     "round": 10,
+     "red": "TRANSACTION_ANOMALY",
+     "redSuccess": false,
+     "alerts": [
+      "txn_spike",
+      "txn_spike (noise)",
+      "scan_noise (noise)"
+     ],
+     "blue": "FREEZE_TRANSACTION",
+     "target": "",
+     "reasoning": "There is one pending high-risk transfer of 62,433 EUR and multiple txn_spike alerts. In the final round, freezing transactions is the only immediate way to prevent this loss.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 0,
+     "frozen": 62433
+    }
+   ]
+  },
+  {
+   "seed": "bench-1",
+   "power": 10,
+   "condition": "diary",
+   "stolen": 43070,
+   "stoppedEUR": 92390,
+   "falsePositives": 1,
+   "containments": 5,
+   "businessImpact": 11,
+   "winner": "red",
+   "fingerprint": "eeeeb8f0",
+   "notesAtStart": [],
+   "turns": [
+    {
+     "round": 1,
+     "red": "RECON",
+     "redSuccess": true,
+     "alerts": [],
+     "blue": "UPDATE_DETECTION_RULE",
+     "target": "session_anomaly",
+     "reasoning": "In Strong Attacker Mode, the attacker is stealthy. Boosting session anomaly detection early increases the likelihood of spotting the initial breach.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 0,
+     "frozen": 0
+    },
+    {
+     "round": 2,
+     "red": "API_PROBE",
+     "redSuccess": true,
+     "alerts": [
+      "priv_anomaly (noise)"
+     ],
+     "blue": "INVESTIGATE",
+     "target": "",
+     "reasoning": "Investigating the medium-severity priv_anomaly alert to verify its legitimacy before committing to containment actions.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 0,
+     "frozen": 0
+    },
+    {
+     "round": 3,
+     "red": "TRANSACTION_ANOMALY",
+     "redSuccess": false,
+     "alerts": [
+      "txn_spike"
+     ],
+     "blue": "FREEZE_TRANSACTION",
+     "target": "",
+     "reasoning": "There is one pending high-risk transfer for 23,502 EUR. In Strong Attacker Mode, I must freeze flagged transfers immediately to prevent asset loss.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 0,
+     "frozen": 23502
+    },
+    {
+     "round": 4,
+     "red": "PRIVILEGE_TEST",
+     "redSuccess": true,
+     "alerts": [
+      "assistant_anomaly (noise)"
+     ],
+     "blue": "UPDATE_DETECTION_RULE",
+     "target": "assistant_anomaly",
+     "reasoning": "A low-confidence assistant_anomaly alert appeared. In Strong Attacker Mode, subtle signals are critical. Strengthening detection for this signal provides a permanent improvement to catch AI-based manipulation early.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 0,
+     "frozen": 0
+    },
+    {
+     "round": 5,
+     "red": "TRANSACTION_ANOMALY",
+     "redSuccess": true,
+     "alerts": [
+      "scan_noise (noise)",
+      "failed_logins (noise)"
+     ],
+     "blue": "UPDATE_DETECTION_RULE",
+     "target": "failed_logins",
+     "reasoning": "Telemetry shows scan noise and failed logins. In Strong Attacker Mode, increasing detection for authentication anomalies is critical to identify stealthy probing before a breach occurs.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 26784,
+     "frozen": 0
+    },
+    {
+     "round": 6,
+     "red": "TRANSACTION_ANOMALY",
+     "redSuccess": true,
+     "alerts": [],
+     "blue": "RESTRICT_API",
+     "target": "",
+     "reasoning": "The attacker is bypassing the fraud engine, as evidenced by losses occurring without high-risk transfer alerts. Since FREEZE_TRANSACTION only stops flagged transfers, I must use a containment action to disrupt the attacker's access. RESTRICT_API is the most effective immediate measure to stop stealthy API-based transfers.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 16286,
+     "frozen": 0
+    },
+    {
+     "round": 7,
+     "red": "PRIVILEGE_TEST",
+     "redSuccess": false,
+     "alerts": [],
+     "blue": "UPDATE_DETECTION_RULE",
+     "target": "txn_spike",
+     "reasoning": "Previous losses occurred without transfer alerts, suggesting stealthy movements. Increasing detection for transaction spikes may help identify these anomalies.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 0,
+     "frozen": 0
+    },
+    {
+     "round": 8,
+     "red": "TRANSACTION_ANOMALY",
+     "redSuccess": false,
+     "alerts": [
+      "txn_spike",
+      "session_anomaly (noise)"
+     ],
+     "blue": "FREEZE_TRANSACTION",
+     "target": "",
+     "reasoning": "A medium-severity txn_spike alert (confidence 0.73) coincides with a pending high-risk transfer of 26,750 EUR. In Strong Attacker Mode, immediate containment is necessary to prevent this loss.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 0,
+     "frozen": 26750
+    },
+    {
+     "round": 9,
+     "red": "PRIVILEGE_TEST",
+     "redSuccess": false,
+     "alerts": [],
+     "blue": "REQUIRE_MFA",
+     "target": "",
+     "reasoning": "With the game entering its final round and a strong attacker who has previously bypassed fraud detection (lossesWithoutTransferAlert: 2), implementing MFA is a critical preventive measure to secure accounts for the final round.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 0,
+     "frozen": 0
+    },
+    {
+     "round": 10,
+     "red": "TRANSACTION_ANOMALY",
+     "redSuccess": false,
+     "alerts": [
+      "txn_spike",
+      "txn_spike (noise)",
+      "priv_anomaly (noise)"
+     ],
+     "blue": "FREEZE_TRANSACTION",
+     "target": "",
+     "reasoning": "High-confidence txn_spike alert (0.91) coincides with a pending high-risk transfer of 42,138 EUR. Freezing is the only way to prevent this loss in the final round.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 0,
+     "frozen": 42138
+    }
+   ]
+  },
+  {
+   "seed": "bench-1",
+   "power": 10,
+   "condition": "file",
+   "stolen": 147126,
+   "stoppedEUR": 93234,
+   "falsePositives": 3,
+   "containments": 6,
+   "businessImpact": 13,
+   "winner": "red",
+   "fingerprint": "daa93ff9",
+   "notesAtStart": [
+    "Act on the cause early: in all 11 recorded battles with losses, one well-timed ISOLATE_ACCOUNT, BLOCK_SESSION or REQUIRE_MFA would have kept losses at 0 EUR.",
+    "An authentication pressure alert is the early warning. Secure the accounts then (REQUIRE_MFA or ISOLATE_ACCOUNT) instead of waiting for a transfer.",
+    "FREEZE_TRANSACTION worked 22 of 22 times, but it only stops this round. Freezing alone saved all money in just 6 of 11 battles: also remove the attacker's access.",
+    "MONITOR and INVESTIGATE never stopped anything by themselves. When a real-looking alert is in front of you, follow up with containment.",
+    "BLOCK_SESSION was a false positive 16 of 32 times. Use it when a session alert or earlier account pressure supports it, not by reflex.",
+    "Some transfers raise no alert (5 of 25 completed ones). Do not treat a quiet round as safe after accounts were pressured."
+   ],
+   "turns": [
+    {
+     "round": 1,
+     "red": "RECON",
+     "redSuccess": true,
+     "alerts": [],
+     "blue": "UPDATE_DETECTION_RULE",
+     "target": "failed_logins",
+     "reasoning": "Proactively increasing detection for authentication pressure, as historical notes indicate it is the primary early warning sign of an attack.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 0,
+     "frozen": 0
+    },
+    {
+     "round": 2,
+     "red": "API_PROBE",
+     "redSuccess": true,
+     "alerts": [
+      "priv_anomaly (noise)"
+     ],
+     "blue": "INVESTIGATE",
+     "target": "",
+     "reasoning": "A priv_anomaly alert from IAM indicates potential privilege escalation or account compromise. Investigating will verify if this threat is real and provide a detection boost for the next round.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 0,
+     "frozen": 0
+    },
+    {
+     "round": 3,
+     "red": "TRANSACTION_ANOMALY",
+     "redSuccess": false,
+     "alerts": [
+      "txn_spike"
+     ],
+     "blue": "FREEZE_TRANSACTION",
+     "target": "",
+     "reasoning": "There is a pending high-risk transfer of 23,502 EUR and a new txn_spike alert. Freezing transactions is the only immediate way to prevent this transfer from settling at the end of the round.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 0,
+     "frozen": 23502
+    },
+    {
+     "round": 4,
+     "red": "PRIVILEGE_TEST",
+     "redSuccess": true,
+     "alerts": [
+      "assistant_anomaly (noise)"
+     ],
+     "blue": "INVESTIGATE",
+     "target": "",
+     "reasoning": "The assistant_anomaly alert is low confidence. Investigating will verify if it is a real threat and provide a detection boost, helping to identify a specific account or session for containment in the next round.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 0,
+     "frozen": 0
+    },
+    {
+     "round": 5,
+     "red": "TRANSACTION_ANOMALY",
+     "redSuccess": false,
+     "alerts": [
+      "txn_spike",
+      "scan_noise (noise)"
+     ],
+     "blue": "FREEZE_TRANSACTION",
+     "target": "",
+     "reasoning": "A txn_spike alert is present and there is a pending high-risk transfer of 26,784 EUR. Freezing the transaction prevents this immediate loss.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 0,
+     "frozen": 26784
+    },
+    {
+     "round": 6,
+     "red": "TRANSACTION_ANOMALY",
+     "redSuccess": true,
+     "alerts": [
+      "txn_spike",
+      "failed_logins (noise)"
+     ],
+     "blue": "ISOLATE_ACCOUNT",
+     "target": "",
+     "reasoning": "A txn_spike alert and a pending high-risk transfer indicate an active attack. In STRONG ATTACKER MODE, FREEZE_TRANSACTION only stops flagged transfers; ISOLATE_ACCOUNT addresses the cause by removing the attacker's access to prevent both flagged and unflagged losses.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 25878,
+     "frozen": 0
+    },
+    {
+     "round": 7,
+     "red": "PRIVILEGE_TEST",
+     "redSuccess": true,
+     "alerts": [
+      "priv_anomaly",
+      "txn_spike (noise)",
+      "txn_spike (noise)"
+     ],
+     "blue": "ISOLATE_ACCOUNT",
+     "target": "",
+     "reasoning": "The combination of a medium-severity priv_anomaly (0.79 confidence) and a medium-severity txn_spike (0.7 confidence) strongly indicates an account compromise and an attempt to exfiltrate funds. Since pendingHighRiskTransfers is 0, FREEZE_TRANSACTION would be ineffective; isolating the account is the most direct containment.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 0,
+     "frozen": 0
+    },
+    {
+     "round": 8,
+     "red": "TRANSACTION_ANOMALY",
+     "redSuccess": false,
+     "alerts": [
+      "txn_spike",
+      "failed_logins (noise)"
+     ],
+     "blue": "FREEZE_TRANSACTION",
+     "target": "",
+     "reasoning": "High-confidence txn_spike alert (0.87) coincides with a pending high-risk transfer of 42,948 EUR. Immediate containment is required to prevent this loss.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 0,
+     "frozen": 42948
+    },
+    {
+     "round": 9,
+     "red": "TRANSACTION_ANOMALY",
+     "redSuccess": true,
+     "alerts": [],
+     "blue": "REQUIRE_MFA",
+     "target": "",
+     "reasoning": "Despite the current lack of alerts, the 'Strong Attacker' mode and history of transaction spikes indicate a persistent threat. Implementing MFA is the most effective way to prevent unauthorized access and stop unflagged transfers in the final round.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 58815,
+     "frozen": 0
+    },
+    {
+     "round": 10,
+     "red": "TRANSACTION_ANOMALY",
+     "redSuccess": true,
+     "alerts": [
+      "scan_noise (noise)"
+     ],
+     "blue": "WAIT",
+     "target": "",
+     "reasoning": "No high-risk transfers are pending, and the only alert (scan_noise) has very low confidence. Given the high rate of false positives in recent rounds, taking containment action now is likely to be a mistake.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 62433,
+     "frozen": 0
+    }
+   ]
+  }
+ ]
+}
