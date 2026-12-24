@@ -1,5 +1,5 @@
-== AI Cyber Arena deploy Wed Dec 23 17:19:26 UTC 2026 ==
-arena commit: 178bdf3
+== AI Cyber Arena deploy Thu Dec 24 10:18:43 UTC 2026 ==
+arena commit: 766d77d
 --- wrangler (tail) ---
 env.MAX_TOKENS_PER_REQUEST ("1500")                                              Environment Variable      
 env.MAX_TOKENS_PER_BATTLE ("300000")                                             Environment Variable      
@@ -20,20 +20,20 @@ env.DEFAULT_ANTHROPIC_MODEL ("")                                                
 env.DEFAULT_OPENAI_MODEL ("")                                                    Environment Variable      
 env.PRICING_JSON ("{}")                                                          Environment Variable      
 
-Uploaded ai-cyber-arena (3.11 sec)
-Deployed ai-cyber-arena triggers (0.40 sec)
+Uploaded ai-cyber-arena (1.76 sec)
+Deployed ai-cyber-arena triggers (0.50 sec)
   https://ai-cyber-arena.mihov-emil.workers.dev
-Current Version ID: 146c35f2-28ed-42b2-a973-8df018bd50bf
+Current Version ID: 55028384-02ab-4328-8e47-0bd55b0cff67
 
 Cloudflare collects anonymous telemetry about your usage of Wrangler. Learn more at https://github.com/cloudflare/workers-sdk/tree/main/packages/wrangler/telemetry.md
 --- GET /api/health ---
 {"ok":true,"version":"1.0.0"}
 --- GET /api/status ---
-{"version":"1.0.0","aiEnabled":true,"accessControl":true,"bggptPublic":false,"providers":{"anthropic":false,"openai":false,"workers-ai":true,"bggpt":false,"demo":true},"defaults":{"anthropic":"","openai":""},"limits":{"maxRounds":50,"maxTokensPerRequest":1500,"maxTokensPerBattle":300000,"maxTokensPerDay":2000000,"maxCostPerBattleUSD":2,"maxCostPerDayUSD":10,"maxBattleMinutes":45,"maxFreeAiRoundsPerDay":150,"rateLimitPerMinute":60,"pricingConfiguredFor":[]},"today":{"tokens":47657,"costUSD":0,"realBattles":5,"freeAiRounds":41}}
+{"version":"1.0.0","aiEnabled":true,"accessControl":true,"bggptPublic":false,"providers":{"anthropic":false,"openai":false,"workers-ai":true,"bggpt":false,"demo":true},"defaults":{"anthropic":"","openai":""},"limits":{"maxRounds":50,"maxTokensPerRequest":1500,"maxTokensPerBattle":300000,"maxTokensPerDay":2000000,"maxCostPerBattleUSD":2,"maxCostPerDayUSD":10,"maxBattleMinutes":45,"maxFreeAiRoundsPerDay":150,"rateLimitPerMinute":60,"pricingConfiguredFor":[]},"today":{"tokens":0,"costUSD":0,"realBattles":0,"freeAiRounds":0}}
 --- foreign origin (expect 403) ---
 403
 --- real battle without access code (expect 400 not_configured or 401) ---
 {"error":"anthropic_not_configured"}
 --- demo battle through the Worker (Durable Objects) ---
-status finished round 5 winner blue fingerprint b1ad7dc0
-same battle in Node: fingerprint b1ad7dc0
+status finished round 5 winner blue fingerprint 25e107b8
+same battle in Node: fingerprint 25e107b8
