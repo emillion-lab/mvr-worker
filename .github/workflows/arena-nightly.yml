@@ -1,0 +1,54 @@
+name: Arena nightly combinations
+
+# Една комбинация на нощ, 10 нощи, после спира сама. Атакуващият е скриптиран, защитникът е BgGPT.
+on:
+  schedule:
+    - cron: '17 23 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: arena-benchmark
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Pick tonight's combination
+        id: pick
+        run: |
+          COMBOS=(normal:3 night:3 leaked_login:3 scam_wave:3 payday:3 normal:1 night:1 leaked_login:1 scam_wave:1 payday:1)
+          N=$(ls arena-benchmark/nightly 2>/dev/null | wc -l)
+          if [ "$N" -ge "${#COMBOS[@]}" ]; then echo "All combinations done."; exit 0; fi
+          C=${COMBOS[$N]}
+          echo "day=${C%:*}" >> "$GITHUB_OUTPUT"
+          echo "power=${C#*:}" >> "$GITHUB_OUTPUT"
+          echo "dir=arena-benchmark/nightly/$(printf '%02d' $((N+1)))-${C%:*}-x${C#*:}" >> "$GITHUB_OUTPUT"
+      - name: Run
+        if: steps.pick.outputs.day
+        env:
+          BGGPT_API_KEY: ${{ secrets.BGGPT_API_KEY }}
+          DAYS: ${{ steps.pick.outputs.day }}
+          POWER: ${{ steps.pick.outputs.power }}
+          CONDITIONS: off,file
+          SEEDS: '3'
+          OUT_DIR: ${{ github.workspace }}/${{ steps.pick.outputs.dir }}
+        run: |
+          git clone --depth 1 https://github.com/emillion-lab/ai-cyber-arena.git /tmp/arena
+          node /tmp/arena/tools/benchmark.mjs
+      - name: Save results
+        if: always()
+        run: |
+          [ -d arena-benchmark/nightly ] || exit 0
+          git config user.name "ci"
+          git config user.email "ci@emillion-lab"
+          git add arena-benchmark/nightly
+          git commit -m "arena nightly results [skip ci]" || exit 0
+          git pull --rebase --autostash
+          git push
