@@ -1,4 +1,4 @@
-== Deploy report Thu Dec 17 05:05:42 UTC 2026 ==
+== Deploy report Thu Dec 24 22:03:45 UTC 2026 ==
 --- pubId подмяна още ли е в билда (очаква се 0) ---
 0
 0
@@ -7,12 +7,12 @@
 {
   "result": {
     "created_on": "2026-06-28T05:51:07.422678Z",
-    "modified_on": "2026-12-17T05:05:43.315971Z",
+    "modified_on": "2026-12-24T22:03:46.095419Z",
     "id": "mvr-proxy",
     "tag": "9a9b0c0433b9459b87cca87aa39a3f3c",
     "entry_point": "worker.js",
     "tags": null,
-    "deployment_id": "525b38d5a97f4262aaab6ea738b0ea74",
+    "deployment_id": "d6eb5c1cb27f4750ac8eb074879c0be3",
     "tail_consumers": null,
     "logpush": false,
     "has_assets": false,
@@ -37,6 +37,6 @@
 --- live /flights/SOF (само статусът, без списъка) ---
 HTTP 200
 --- live /risk (дневно, часово, следващ пик) ---
-{"ok":true,"coefficient":1.13,"score":7,"level":2,"label":"Повишено внимание","car_score":7,"harm_score":3,"harm_coefficient":0.96,"day_score":7,"day_harm_score":3,"hour_score":8,"hour_harm_score":5,"hour_factor":1.12,"hour_reason":"peak","hour_label":"пиков час","next_peak":{"name":"сутрешен пик","from":7,"to":9,"active":true,"in_hours":0,"score":8,"harm_score":5},"factors":{"rain":0,"snow":0,"cloud":30,"tmin":-2.8,"tmax":2.6,"wind":2.5,"dow":4,"mon":12,"hour":8,"rush":true},"model":"KAT v3 · МВР 2015–2025","kat_url":"https://emillion-lab.github.io/KAT/","updated":1797483954130}
+{"ok":true,"coefficient":1.23,"score":8,"level":2,"label":"Повишено внимание","car_score":8,"harm_score":4,"harm_coefficient":1.04,"day_score":8,"day_harm_score":4,"hour_score":9,"hour_harm_score":5,"hour_factor":1.08,"hour_reason":"night","hour_label":"нощен час","next_peak":{"name":"нощен прозорец","from":22,"to":4,"active":true,"in_hours":0,"score":9,"harm_score":5},"factors":{"rain":0,"snow":0,"cloud":100,"tmin":1.9,"tmax":5.6,"wind":13.1,"dow":5,"mon":12,"hour":1,"rush":true},"model":"KAT v3 · МВР 2015–2025","kat_url":"https://emillion-lab.github.io/KAT/","updated":1798149836159}
 --- live /gps (трябва да показва истинско driver_id) ---
 {"ok":true,"count":3,"online":0,"drivers":[{"driver_id":"359878592888","online":false,"updated_at":null,"lat":42.6245,"lng":23.3521,"approx":true,"at_base":true},{"driver_id":"359888588502","online":false,"updated_at":null,"lat":42.66779,"lng":23.2817,"approx":true,"at_base":true},{"driver_id":"359897644448","online":false,"updated_at":null,"lat":42.66611,"lng":23.35537,"approx":true,"at_base":true}]}
