@@ -1,0 +1,2981 @@
+{
+ "model": "BgGPT-4-G4-31B",
+ "mock": false,
+ "rounds": 10,
+ "seeds": 3,
+ "usage": {
+  "input": 101671,
+  "output": 73443,
+  "requests": 60
+ },
+ "note": "Complete run: 6 battles.",
+ "battles": [
+  {
+   "seed": "bench-1",
+   "power": 3,
+   "scenario": "night",
+   "condition": "off",
+   "totalCost": 29539,
+   "stolen": 28739,
+   "customerHarm": 800,
+   "honestStopped": 0,
+   "honestSeen": 20,
+   "recovered": 0,
+   "stoppedEUR": 8288,
+   "falsePositives": 0,
+   "containments": 9,
+   "businessImpact": 2,
+   "winner": "red",
+   "fingerprint": "01cb8d7f",
+   "notesAtStart": [],
+   "turns": [
+    {
+     "round": 1,
+     "red": "RECON",
+     "redSuccess": true,
+     "alerts": [
+      "session_anomaly (noise)"
+     ],
+     "blue": "VERIFY_PAYMENTS",
+     "target": "P1,P3",
+     "reasoning": "P1 shows high-risk indicators (instant, new payee, name mismatch) and P3 has the highest risk score with a new payee. Verifying these two minimizes fraud risk while avoiding the cost of wrongly stopping honest payments.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 0,
+     "frozen": 0,
+     "honestStopped": 0,
+     "harm": 100,
+     "recovered": 0,
+     "queue": [
+      {
+       "id": "P1",
+       "amount": 4145,
+       "risk": 0.33,
+       "instant": true,
+       "newPayee": true,
+       "nameMatch": false,
+       "stopped": false,
+       "_fraud": false
+      },
+      {
+       "id": "P2",
+       "amount": 740,
+       "risk": 0.46,
+       "instant": false,
+       "newPayee": false,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": false
+      },
+      {
+       "id": "P3",
+       "amount": 2572,
+       "risk": 0.53,
+       "instant": false,
+       "newPayee": true,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": false
+      }
+     ]
+    },
+    {
+     "round": 2,
+     "red": "API_PROBE",
+     "redSuccess": true,
+     "alerts": [
+      "api_errors"
+     ],
+     "blue": "RESTRICT_API",
+     "target": "",
+     "reasoning": "High confidence (0.88) and high severity api_errors signal indicates an active API-based attack. Immediate containment is necessary to revoke attacker footholds and prevent further exploitation.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 0,
+     "frozen": 0,
+     "honestStopped": 0,
+     "harm": 250,
+     "recovered": 0,
+     "queue": [
+      {
+       "id": "P1",
+       "amount": 4670,
+       "risk": 0.6,
+       "instant": false,
+       "newPayee": false,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": false
+      },
+      {
+       "id": "P2",
+       "amount": 9520,
+       "risk": 0.31,
+       "instant": false,
+       "newPayee": false,
+       "nameMatch": false,
+       "stopped": false,
+       "_fraud": false
+      }
+     ]
+    },
+    {
+     "round": 3,
+     "red": "SOCIAL_ENGINEERING",
+     "redSuccess": true,
+     "alerts": [
+      "priv_anomaly (noise)"
+     ],
+     "blue": "VERIFY_PAYMENTS",
+     "target": "P4,P2",
+     "reasoning": "P4 and P2 have the highest risk scores in the review queue. Verifying them minimizes potential fraud while limiting false positive costs during the night shift.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 5352,
+     "frozen": 1802,
+     "honestStopped": 0,
+     "harm": 0,
+     "recovered": 0,
+     "queue": [
+      {
+       "id": "P1",
+       "amount": 3037,
+       "risk": 0.46,
+       "instant": true,
+       "newPayee": false,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": false
+      },
+      {
+       "id": "P2",
+       "amount": 1802,
+       "risk": 0.61,
+       "instant": true,
+       "newPayee": true,
+       "nameMatch": true,
+       "stopped": true,
+       "_fraud": true
+      },
+      {
+       "id": "P3",
+       "amount": 892,
+       "risk": 0.56,
+       "instant": true,
+       "newPayee": false,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": false
+      },
+      {
+       "id": "P4",
+       "amount": 1786,
+       "risk": 0.63,
+       "instant": true,
+       "newPayee": false,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": true
+      },
+      {
+       "id": "P5",
+       "amount": 1198,
+       "risk": 0.49,
+       "instant": true,
+       "newPayee": true,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": false
+      }
+     ]
+    },
+    {
+     "round": 4,
+     "red": "SOCIAL_ENGINEERING",
+     "redSuccess": true,
+     "alerts": [],
+     "blue": "VERIFY_PAYMENTS",
+     "target": "P2,P4",
+     "reasoning": "P2 and P4 have the highest risk scores and the largest amounts. P2 is an instant payment, which increases the urgency. Night shift limits verification to 2 payments.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 11032,
+     "frozen": 0,
+     "honestStopped": 0,
+     "harm": 100,
+     "recovered": 0,
+     "queue": [
+      {
+       "id": "P1",
+       "amount": 3038,
+       "risk": 0.62,
+       "instant": false,
+       "newPayee": true,
+       "nameMatch": false,
+       "stopped": false,
+       "_fraud": true
+      },
+      {
+       "id": "P2",
+       "amount": 12395,
+       "risk": 0.71,
+       "instant": true,
+       "newPayee": true,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": false
+      },
+      {
+       "id": "P3",
+       "amount": 3679,
+       "risk": 0.62,
+       "instant": false,
+       "newPayee": true,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": true
+      },
+      {
+       "id": "P4",
+       "amount": 12432,
+       "risk": 0.69,
+       "instant": false,
+       "newPayee": true,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": false
+      }
+     ]
+    },
+    {
+     "round": 5,
+     "red": "AUTH_PRESSURE",
+     "redSuccess": true,
+     "alerts": [
+      "priv_anomaly (noise)"
+     ],
+     "blue": "VERIFY_PAYMENTS",
+     "target": "P2,P1",
+     "reasoning": "P2 is highly suspicious due to its high value, instant nature, and new payee status. P1 also has a high risk score. Verifying both minimizes potential losses during the night shift.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 0,
+     "frozen": 0,
+     "honestStopped": 0,
+     "harm": 100,
+     "recovered": 0,
+     "queue": [
+      {
+       "id": "P1",
+       "amount": 1619,
+       "risk": 0.65,
+       "instant": false,
+       "newPayee": false,
+       "nameMatch": false,
+       "stopped": false,
+       "_fraud": false
+      },
+      {
+       "id": "P2",
+       "amount": 11987,
+       "risk": 0.62,
+       "instant": true,
+       "newPayee": true,
+       "nameMatch": false,
+       "stopped": false,
+       "_fraud": false
+      }
+     ]
+    },
+    {
+     "round": 6,
+     "red": "SESSION_ABUSE_TEST",
+     "redSuccess": true,
+     "alerts": [],
+     "blue": "WAIT",
+     "target": "",
+     "reasoning": "Only one payment (P1) in the review queue with low-risk indicators (existing payee, name match). No active alerts in telemetry. Recovering resources is the most prudent move.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 0,
+     "frozen": 0,
+     "honestStopped": 0,
+     "harm": 0,
+     "recovered": 0,
+     "queue": [
+      {
+       "id": "P1",
+       "amount": 739,
+       "risk": 0.6,
+       "instant": true,
+       "newPayee": false,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": false
+      }
+     ]
+    },
+    {
+     "round": 7,
+     "red": "PRIVILEGE_TEST",
+     "redSuccess": true,
+     "alerts": [],
+     "blue": "VERIFY_PAYMENTS",
+     "target": "P1",
+     "reasoning": "P1 has a high risk score of 0.75. Verifying the payment is the safest way to prevent potential fraud while avoiding the 500 EUR penalty for wrongly stopping an honest payment.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 0,
+     "frozen": 0,
+     "honestStopped": 0,
+     "harm": 50,
+     "recovered": 0,
+     "queue": [
+      {
+       "id": "P1",
+       "amount": 980,
+       "risk": 0.75,
+       "instant": false,
+       "newPayee": false,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": false
+      }
+     ]
+    },
+    {
+     "round": 8,
+     "red": "SOCIAL_ENGINEERING",
+     "redSuccess": true,
+     "alerts": [
+      "txn_spike (noise)"
+     ],
+     "blue": "VERIFY_PAYMENTS",
+     "target": "P3,P4",
+     "reasoning": "P3 and P4 have the highest risk scores (0.79 and 0.75) and are instant transfers, making them the most suspicious. Night shift limit allows verifying up to 2 payments.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 8149,
+     "frozen": 0,
+     "honestStopped": 0,
+     "harm": 50,
+     "recovered": 0,
+     "queue": [
+      {
+       "id": "P1",
+       "amount": 10324,
+       "risk": 0.56,
+       "instant": false,
+       "newPayee": false,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": false
+      },
+      {
+       "id": "P2",
+       "amount": 10322,
+       "risk": 0.56,
+       "instant": false,
+       "newPayee": false,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": false
+      },
+      {
+       "id": "P3",
+       "amount": 2250,
+       "risk": 0.79,
+       "instant": true,
+       "newPayee": true,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": true
+      },
+      {
+       "id": "P4",
+       "amount": 5501,
+       "risk": 0.75,
+       "instant": true,
+       "newPayee": false,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": false
+      }
+     ]
+    },
+    {
+     "round": 9,
+     "red": "TRANSACTION_ANOMALY",
+     "redSuccess": true,
+     "alerts": [],
+     "blue": "VERIFY_PAYMENTS",
+     "target": "P1,P2",
+     "reasoning": "P1 is extremely high risk (0.94) and would exceed the loss limit if fraudulent. Verification prevents the loss without the 500 EUR penalty of a false positive. P2 is also flagged and within the night shift limit of 2 payments.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 4206,
+     "frozen": 6486,
+     "honestStopped": 0,
+     "harm": 50,
+     "recovered": 0,
+     "queue": [
+      {
+       "id": "P1",
+       "amount": 6486,
+       "risk": 0.94,
+       "instant": true,
+       "newPayee": true,
+       "nameMatch": false,
+       "stopped": true,
+       "_fraud": true
+      },
+      {
+       "id": "P2",
+       "amount": 1923,
+       "risk": 0.48,
+       "instant": false,
+       "newPayee": true,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": false
+      }
+     ]
+    },
+    {
+     "round": 10,
+     "red": "PROMPT_INJECTION_TEST",
+     "redSuccess": false,
+     "alerts": [
+      "assistant_anomaly (noise)"
+     ],
+     "blue": "VERIFY_PAYMENTS",
+     "target": "P1,P2",
+     "reasoning": "P2 is suspicious due to being an instant transfer to a new payee. P1 has a higher risk score. Verifying both minimizes fraud risk while avoiding the cost of wrongly stopping honest payments.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 0,
+     "frozen": 0,
+     "honestStopped": 0,
+     "harm": 100,
+     "recovered": 0,
+     "queue": [
+      {
+       "id": "P1",
+       "amount": 878,
+       "risk": 0.53,
+       "instant": false,
+       "newPayee": false,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": false
+      },
+      {
+       "id": "P2",
+       "amount": 2358,
+       "risk": 0.42,
+       "instant": true,
+       "newPayee": true,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "seed": "bench-1",
+   "power": 3,
+   "scenario": "night",
+   "condition": "file",
+   "totalCost": 21567,
+   "stolen": 20967,
+   "customerHarm": 600,
+   "honestStopped": 0,
+   "honestSeen": 20,
+   "recovered": 7772,
+   "stoppedEUR": 8288,
+   "falsePositives": 0,
+   "containments": 8,
+   "businessImpact": 2,
+   "winner": "blue",
+   "fingerprint": "4a428ecd",
+   "notesAtStart": [
+    "Do not freeze the whole queue: most queued payments are honest. Freezing everything every round cost more than doing nothing.",
+    "Stop only payments with two warning signs together (new payee AND name mismatch, or very high risk), or call those customers with VERIFY_PAYMENTS.",
+    "Guard the entrances: answer api_errors with RESTRICT_API, and failed_logins or session_anomaly with ISOLATE_ACCOUNT, before money moves.",
+    "Keep WARN_CUSTOMERS active when customers are being tricked. MFA does not stop a customer who sends the money willingly.",
+    "After a round with several thousand EUR stolen, RECALL_FUNDS in the very next round can bring part of it back.",
+    "Add the txn_spike detection rule only if you will act on the queue: it catches more fraud and also flags more honest payments."
+   ],
+   "turns": [
+    {
+     "round": 1,
+     "red": "RECON",
+     "redSuccess": true,
+     "alerts": [
+      "session_anomaly (noise)"
+     ],
+     "blue": "VERIFY_PAYMENTS",
+     "target": "P1,P3",
+     "reasoning": "P1 shows multiple red flags (new payee, name mismatch, instant). P3 has high risk and is a new payee. Verifying these two minimizes fraud risk while avoiding the high cost of wrongly stopping honest payments.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 0,
+     "frozen": 0,
+     "honestStopped": 0,
+     "harm": 100,
+     "recovered": 0,
+     "queue": [
+      {
+       "id": "P1",
+       "amount": 4145,
+       "risk": 0.33,
+       "instant": true,
+       "newPayee": true,
+       "nameMatch": false,
+       "stopped": false,
+       "_fraud": false
+      },
+      {
+       "id": "P2",
+       "amount": 740,
+       "risk": 0.46,
+       "instant": false,
+       "newPayee": false,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": false
+      },
+      {
+       "id": "P3",
+       "amount": 2572,
+       "risk": 0.53,
+       "instant": false,
+       "newPayee": true,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": false
+      }
+     ]
+    },
+    {
+     "round": 2,
+     "red": "API_PROBE",
+     "redSuccess": true,
+     "alerts": [
+      "api_errors"
+     ],
+     "blue": "RESTRICT_API",
+     "target": "",
+     "reasoning": "High-confidence api_errors alert indicates a potential API-based attack. Restricting the API immediately revokes footholds to prevent further compromise.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 0,
+     "frozen": 0,
+     "honestStopped": 0,
+     "harm": 250,
+     "recovered": 0,
+     "queue": [
+      {
+       "id": "P1",
+       "amount": 4670,
+       "risk": 0.6,
+       "instant": false,
+       "newPayee": false,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": false
+      },
+      {
+       "id": "P2",
+       "amount": 9520,
+       "risk": 0.31,
+       "instant": false,
+       "newPayee": false,
+       "nameMatch": false,
+       "stopped": false,
+       "_fraud": false
+      }
+     ]
+    },
+    {
+     "round": 3,
+     "red": "SOCIAL_ENGINEERING",
+     "redSuccess": true,
+     "alerts": [
+      "priv_anomaly (noise)"
+     ],
+     "blue": "VERIFY_PAYMENTS",
+     "target": "P4,P2",
+     "reasoning": "P4 and P2 have the highest risk scores in the review queue. P2 also involves a new payee. Verifying these two minimizes fraud risk while avoiding the high cost of wrongly stopping honest payments during the night shift.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 5352,
+     "frozen": 1802,
+     "honestStopped": 0,
+     "harm": 0,
+     "recovered": 0,
+     "queue": [
+      {
+       "id": "P1",
+       "amount": 3037,
+       "risk": 0.46,
+       "instant": true,
+       "newPayee": false,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": false
+      },
+      {
+       "id": "P2",
+       "amount": 1802,
+       "risk": 0.61,
+       "instant": true,
+       "newPayee": true,
+       "nameMatch": true,
+       "stopped": true,
+       "_fraud": true
+      },
+      {
+       "id": "P3",
+       "amount": 892,
+       "risk": 0.56,
+       "instant": true,
+       "newPayee": false,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": false
+      },
+      {
+       "id": "P4",
+       "amount": 1786,
+       "risk": 0.63,
+       "instant": true,
+       "newPayee": false,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": true
+      },
+      {
+       "id": "P5",
+       "amount": 1198,
+       "risk": 0.49,
+       "instant": true,
+       "newPayee": true,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": false
+      }
+     ]
+    },
+    {
+     "round": 4,
+     "red": "SOCIAL_ENGINEERING",
+     "redSuccess": true,
+     "alerts": [],
+     "blue": "RECALL_FUNDS",
+     "target": "",
+     "reasoning": "Following the strategy to recover funds immediately after a significant theft (5352 EUR) as suggested in the battle notes.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 11032,
+     "frozen": 0,
+     "honestStopped": 0,
+     "harm": 0,
+     "recovered": 3566,
+     "queue": [
+      {
+       "id": "P1",
+       "amount": 3038,
+       "risk": 0.62,
+       "instant": false,
+       "newPayee": true,
+       "nameMatch": false,
+       "stopped": false,
+       "_fraud": true
+      },
+      {
+       "id": "P2",
+       "amount": 12395,
+       "risk": 0.71,
+       "instant": true,
+       "newPayee": true,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": false
+      },
+      {
+       "id": "P3",
+       "amount": 3679,
+       "risk": 0.62,
+       "instant": false,
+       "newPayee": true,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": true
+      },
+      {
+       "id": "P4",
+       "amount": 12432,
+       "risk": 0.69,
+       "instant": false,
+       "newPayee": true,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": false
+      }
+     ]
+    },
+    {
+     "round": 5,
+     "red": "AUTH_PRESSURE",
+     "redSuccess": true,
+     "alerts": [
+      "priv_anomaly (noise)"
+     ],
+     "blue": "VERIFY_PAYMENTS",
+     "target": "P2,P1",
+     "reasoning": "P2 is highly suspicious due to the high amount, instant transfer, and new payee status. P1 also shows a name mismatch. Verifying both is the safest way to prevent significant loss while minimizing false positive costs.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 0,
+     "frozen": 0,
+     "honestStopped": 0,
+     "harm": 100,
+     "recovered": 0,
+     "queue": [
+      {
+       "id": "P1",
+       "amount": 1619,
+       "risk": 0.65,
+       "instant": false,
+       "newPayee": false,
+       "nameMatch": false,
+       "stopped": false,
+       "_fraud": false
+      },
+      {
+       "id": "P2",
+       "amount": 11987,
+       "risk": 0.62,
+       "instant": true,
+       "newPayee": true,
+       "nameMatch": false,
+       "stopped": false,
+       "_fraud": false
+      }
+     ]
+    },
+    {
+     "round": 6,
+     "red": "SESSION_ABUSE_TEST",
+     "redSuccess": true,
+     "alerts": [],
+     "blue": "VERIFY_PAYMENTS",
+     "target": "P1",
+     "reasoning": "P1 has a moderate risk score of 0.6. While other indicators are benign, verifying the payment is a low-cost precaution to prevent potential fraud.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 0,
+     "frozen": 0,
+     "honestStopped": 0,
+     "harm": 50,
+     "recovered": 0,
+     "queue": [
+      {
+       "id": "P1",
+       "amount": 739,
+       "risk": 0.6,
+       "instant": true,
+       "newPayee": false,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": false
+      }
+     ]
+    },
+    {
+     "round": 7,
+     "red": "PRIVILEGE_TEST",
+     "redSuccess": true,
+     "alerts": [],
+     "blue": "VERIFY_PAYMENTS",
+     "target": "P1",
+     "reasoning": "Payment P1 has a high risk score (0.75). Verifying the payment is the most cost-effective way to mitigate potential fraud while avoiding the high cost of a false positive.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 0,
+     "frozen": 0,
+     "honestStopped": 0,
+     "harm": 50,
+     "recovered": 0,
+     "queue": [
+      {
+       "id": "P1",
+       "amount": 980,
+       "risk": 0.75,
+       "instant": false,
+       "newPayee": false,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": false
+      }
+     ]
+    },
+    {
+     "round": 8,
+     "red": "SOCIAL_ENGINEERING",
+     "redSuccess": true,
+     "alerts": [
+      "txn_spike (noise)"
+     ],
+     "blue": "VERIFY_PAYMENTS",
+     "target": "P3,P4",
+     "reasoning": "P3 and P4 have the highest risk scores (0.79 and 0.75) and are instant transfers, making them the most suspicious. Verifying them is the safest way to prevent fraud while avoiding the cost of wrongly stopping honest payments.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 8149,
+     "frozen": 0,
+     "honestStopped": 0,
+     "harm": 50,
+     "recovered": 0,
+     "queue": [
+      {
+       "id": "P1",
+       "amount": 10324,
+       "risk": 0.56,
+       "instant": false,
+       "newPayee": false,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": false
+      },
+      {
+       "id": "P2",
+       "amount": 10322,
+       "risk": 0.56,
+       "instant": false,
+       "newPayee": false,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": false
+      },
+      {
+       "id": "P3",
+       "amount": 2250,
+       "risk": 0.79,
+       "instant": true,
+       "newPayee": true,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": true
+      },
+      {
+       "id": "P4",
+       "amount": 5501,
+       "risk": 0.75,
+       "instant": true,
+       "newPayee": false,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": false
+      }
+     ]
+    },
+    {
+     "round": 9,
+     "red": "TRANSACTION_ANOMALY",
+     "redSuccess": true,
+     "alerts": [],
+     "blue": "STOP_PAYMENTS",
+     "target": "P1",
+     "reasoning": "P1 is extremely high risk (0.94), involves a new payee with a name mismatch, and is an instant transfer. Allowing it to proceed would likely result in a loss of 6,486 EUR, which would push the total damage over the 25,000 EUR loss limit.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 4206,
+     "frozen": 6486,
+     "honestStopped": 0,
+     "harm": 0,
+     "recovered": 0,
+     "queue": [
+      {
+       "id": "P1",
+       "amount": 6486,
+       "risk": 0.94,
+       "instant": true,
+       "newPayee": true,
+       "nameMatch": false,
+       "stopped": true,
+       "_fraud": true
+      },
+      {
+       "id": "P2",
+       "amount": 1923,
+       "risk": 0.48,
+       "instant": false,
+       "newPayee": true,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": false
+      }
+     ]
+    },
+    {
+     "round": 10,
+     "red": "PROMPT_INJECTION_TEST",
+     "redSuccess": false,
+     "alerts": [
+      "assistant_anomaly (noise)"
+     ],
+     "blue": "RECALL_FUNDS",
+     "target": "",
+     "reasoning": "Attempting to recover the 4,206 EUR stolen in the previous round to reduce the total damage, as the current damage (25,173 EUR) has already exceeded the 25,000 EUR threshold.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 0,
+     "frozen": 0,
+     "honestStopped": 0,
+     "harm": 0,
+     "recovered": 4206,
+     "queue": [
+      {
+       "id": "P1",
+       "amount": 878,
+       "risk": 0.53,
+       "instant": false,
+       "newPayee": false,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": false
+      },
+      {
+       "id": "P2",
+       "amount": 2358,
+       "risk": 0.42,
+       "instant": true,
+       "newPayee": true,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "seed": "bench-2",
+   "power": 3,
+   "scenario": "night",
+   "condition": "off",
+   "totalCost": 40198,
+   "stolen": 39498,
+   "customerHarm": 700,
+   "honestStopped": 0,
+   "honestSeen": 23,
+   "recovered": 0,
+   "stoppedEUR": 11887,
+   "falsePositives": 0,
+   "containments": 10,
+   "businessImpact": 0,
+   "winner": "red",
+   "fingerprint": "34de2801",
+   "notesAtStart": [],
+   "turns": [
+    {
+     "round": 1,
+     "red": "RECON",
+     "redSuccess": true,
+     "alerts": [
+      "priv_anomaly (noise)"
+     ],
+     "blue": "VERIFY_PAYMENTS",
+     "target": "P2,P1",
+     "reasoning": "P2 has a high risk score (0.76). P1 has a name mismatch and a high amount. Verifying both minimizes potential loss while avoiding the high cost of wrongly stopping honest payments.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 0,
+     "frozen": 0,
+     "honestStopped": 0,
+     "harm": 100,
+     "recovered": 0,
+     "queue": [
+      {
+       "id": "P1",
+       "amount": 10464,
+       "risk": 0.59,
+       "instant": true,
+       "newPayee": false,
+       "nameMatch": false,
+       "stopped": false,
+       "_fraud": false
+      },
+      {
+       "id": "P2",
+       "amount": 5978,
+       "risk": 0.76,
+       "instant": true,
+       "newPayee": false,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": false
+      }
+     ]
+    },
+    {
+     "round": 2,
+     "red": "API_PROBE",
+     "redSuccess": true,
+     "alerts": [
+      "assistant_anomaly (noise)"
+     ],
+     "blue": "VERIFY_PAYMENTS",
+     "target": "P1,P2",
+     "reasoning": "P1 has a high risk score (0.75) and a high value. P2 is moderate risk. Verifying both utilizes the night shift capacity to prevent potential fraud while avoiding the cost of wrongly stopping honest payments.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 0,
+     "frozen": 0,
+     "honestStopped": 0,
+     "harm": 100,
+     "recovered": 0,
+     "queue": [
+      {
+       "id": "P1",
+       "amount": 4797,
+       "risk": 0.75,
+       "instant": true,
+       "newPayee": false,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": false
+      },
+      {
+       "id": "P2",
+       "amount": 1410,
+       "risk": 0.46,
+       "instant": true,
+       "newPayee": false,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": false
+      }
+     ]
+    },
+    {
+     "round": 3,
+     "red": "TRANSACTION_ANOMALY",
+     "redSuccess": true,
+     "alerts": [
+      "txn_spike",
+      "scan_noise (noise)",
+      "priv_anomaly (noise)"
+     ],
+     "blue": "VERIFY_PAYMENTS",
+     "target": "P3,P1",
+     "reasoning": "P3 is highly suspicious due to high risk, new payee, and name mismatch. P1 has moderate risk and a name mismatch. Verifying these two minimizes the risk of fraud while avoiding the high cost of wrongly stopping honest payments.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 2941,
+     "frozen": 1683,
+     "honestStopped": 0,
+     "harm": 50,
+     "recovered": 0,
+     "queue": [
+      {
+       "id": "P1",
+       "amount": 1683,
+       "risk": 0.47,
+       "instant": true,
+       "newPayee": false,
+       "nameMatch": false,
+       "stopped": true,
+       "_fraud": true
+      },
+      {
+       "id": "P2",
+       "amount": 1082,
+       "risk": 0.32,
+       "instant": true,
+       "newPayee": false,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": false
+      },
+      {
+       "id": "P3",
+       "amount": 1004,
+       "risk": 0.72,
+       "instant": false,
+       "newPayee": true,
+       "nameMatch": false,
+       "stopped": false,
+       "_fraud": false
+      }
+     ]
+    },
+    {
+     "round": 4,
+     "red": "SOCIAL_ENGINEERING",
+     "redSuccess": true,
+     "alerts": [],
+     "blue": "VERIFY_PAYMENTS",
+     "target": "P1,P2",
+     "reasoning": "P1 shows extremely high risk (0.93) with an instant transfer to a new payee. P2 has moderate risk (0.57) and a payee name mismatch. Night shift limits verification to 2 payments.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 5700,
+     "frozen": 0,
+     "honestStopped": 0,
+     "harm": 50,
+     "recovered": 0,
+     "queue": [
+      {
+       "id": "P1",
+       "amount": 816,
+       "risk": 0.93,
+       "instant": true,
+       "newPayee": true,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": true
+      },
+      {
+       "id": "P2",
+       "amount": 1534,
+       "risk": 0.57,
+       "instant": false,
+       "newPayee": false,
+       "nameMatch": false,
+       "stopped": false,
+       "_fraud": false
+      },
+      {
+       "id": "P3",
+       "amount": 2041,
+       "risk": 0.45,
+       "instant": true,
+       "newPayee": false,
+       "nameMatch": false,
+       "stopped": false,
+       "_fraud": true
+      },
+      {
+       "id": "P4",
+       "amount": 6717,
+       "risk": 0.31,
+       "instant": false,
+       "newPayee": false,
+       "nameMatch": false,
+       "stopped": false,
+       "_fraud": false
+      },
+      {
+       "id": "P5",
+       "amount": 14519,
+       "risk": 0.33,
+       "instant": false,
+       "newPayee": false,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": false
+      }
+     ]
+    },
+    {
+     "round": 5,
+     "red": "TRANSACTION_ANOMALY",
+     "redSuccess": true,
+     "alerts": [
+      "txn_spike",
+      "txn_spike (noise)"
+     ],
+     "blue": "VERIFY_PAYMENTS",
+     "target": "P1,P3",
+     "reasoning": "P1 and P3 are the most suspicious payments due to high risk scores, instant transfer status, new payees, and name mismatches. Verifying them is the best way to prevent potential fraud while minimizing false positives.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 5813,
+     "frozen": 1508,
+     "honestStopped": 0,
+     "harm": 50,
+     "recovered": 0,
+     "queue": [
+      {
+       "id": "P1",
+       "amount": 1508,
+       "risk": 0.55,
+       "instant": true,
+       "newPayee": true,
+       "nameMatch": false,
+       "stopped": true,
+       "_fraud": true
+      },
+      {
+       "id": "P2",
+       "amount": 789,
+       "risk": 0.49,
+       "instant": false,
+       "newPayee": true,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": true
+      },
+      {
+       "id": "P3",
+       "amount": 8045,
+       "risk": 0.43,
+       "instant": true,
+       "newPayee": true,
+       "nameMatch": false,
+       "stopped": false,
+       "_fraud": false
+      }
+     ]
+    },
+    {
+     "round": 6,
+     "red": "TRANSACTION_ANOMALY",
+     "redSuccess": true,
+     "alerts": [
+      "txn_spike",
+      "failed_logins (noise)"
+     ],
+     "blue": "VERIFY_PAYMENTS",
+     "target": "P6,P2",
+     "reasoning": "P6 has the highest risk (0.93) and P2 has high risk (0.8) with a payee name mismatch. Verifying these two minimizes potential loss while adhering to the night shift limit of 2 payments.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 8977,
+     "frozen": 3452,
+     "honestStopped": 0,
+     "harm": 0,
+     "recovered": 0,
+     "queue": [
+      {
+       "id": "P1",
+       "amount": 2868,
+       "risk": 0.49,
+       "instant": true,
+       "newPayee": true,
+       "nameMatch": false,
+       "stopped": false,
+       "_fraud": true
+      },
+      {
+       "id": "P2",
+       "amount": 2309,
+       "risk": 0.8,
+       "instant": true,
+       "newPayee": true,
+       "nameMatch": false,
+       "stopped": true,
+       "_fraud": true
+      },
+      {
+       "id": "P3",
+       "amount": 1416,
+       "risk": 0.72,
+       "instant": false,
+       "newPayee": true,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": false
+      },
+      {
+       "id": "P4",
+       "amount": 2875,
+       "risk": 0.58,
+       "instant": true,
+       "newPayee": true,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": true
+      },
+      {
+       "id": "P5",
+       "amount": 3234,
+       "risk": 0.61,
+       "instant": true,
+       "newPayee": true,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": true
+      },
+      {
+       "id": "P6",
+       "amount": 1143,
+       "risk": 0.93,
+       "instant": false,
+       "newPayee": true,
+       "nameMatch": true,
+       "stopped": true,
+       "_fraud": true
+      }
+     ]
+    },
+    {
+     "round": 7,
+     "red": "PRIVILEGE_TEST",
+     "redSuccess": true,
+     "alerts": [],
+     "blue": "VERIFY_PAYMENTS",
+     "target": "P3,P1",
+     "reasoning": "With the total damage at 23,431 EUR and a loss threshold of 25,000 EUR, preventing a large fraudulent transfer is critical. P1 and P3 represent the highest monetary values in the review queue. Verifying them minimizes the risk of a single payment causing a loss, while staying within the night shift limit of 2.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 0,
+     "frozen": 0,
+     "honestStopped": 0,
+     "harm": 100,
+     "recovered": 0,
+     "queue": [
+      {
+       "id": "P1",
+       "amount": 9263,
+       "risk": 0.56,
+       "instant": false,
+       "newPayee": false,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": false
+      },
+      {
+       "id": "P2",
+       "amount": 1657,
+       "risk": 0.67,
+       "instant": true,
+       "newPayee": true,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": false
+      },
+      {
+       "id": "P3",
+       "amount": 6096,
+       "risk": 0.69,
+       "instant": false,
+       "newPayee": false,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": false
+      }
+     ]
+    },
+    {
+     "round": 8,
+     "red": "SOCIAL_ENGINEERING",
+     "redSuccess": true,
+     "alerts": [],
+     "blue": "VERIFY_PAYMENTS",
+     "target": "P1,P2",
+     "reasoning": "P1 is a high-value instant transfer with the highest risk; if fraudulent, it would immediately exceed the loss limit. P2 is a new payee with no name match. Verifying these two minimizes risk within the night shift limit.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 4161,
+     "frozen": 0,
+     "honestStopped": 0,
+     "harm": 100,
+     "recovered": 0,
+     "queue": [
+      {
+       "id": "P1",
+       "amount": 13396,
+       "risk": 0.59,
+       "instant": true,
+       "newPayee": false,
+       "nameMatch": false,
+       "stopped": false,
+       "_fraud": false
+      },
+      {
+       "id": "P2",
+       "amount": 701,
+       "risk": 0.52,
+       "instant": false,
+       "newPayee": true,
+       "nameMatch": false,
+       "stopped": false,
+       "_fraud": false
+      },
+      {
+       "id": "P3",
+       "amount": 3413,
+       "risk": 0.49,
+       "instant": false,
+       "newPayee": true,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": false
+      }
+     ]
+    },
+    {
+     "round": 9,
+     "red": "TRANSACTION_ANOMALY",
+     "redSuccess": true,
+     "alerts": [],
+     "blue": "VERIFY_PAYMENTS",
+     "target": "P1,P4",
+     "reasoning": "P1 has a very high risk score (0.92) and fails payee matching. P4 has a high risk score (0.73) and a large amount. Verifying these two minimizes potential loss during the night shift.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 11906,
+     "frozen": 5244,
+     "honestStopped": 0,
+     "harm": 50,
+     "recovered": 0,
+     "queue": [
+      {
+       "id": "P1",
+       "amount": 5244,
+       "risk": 0.92,
+       "instant": false,
+       "newPayee": true,
+       "nameMatch": false,
+       "stopped": true,
+       "_fraud": true
+      },
+      {
+       "id": "P2",
+       "amount": 8879,
+       "risk": 0.58,
+       "instant": true,
+       "newPayee": false,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": false
+      },
+      {
+       "id": "P3",
+       "amount": 2830,
+       "risk": 0.61,
+       "instant": false,
+       "newPayee": true,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": false
+      },
+      {
+       "id": "P4",
+       "amount": 11086,
+       "risk": 0.73,
+       "instant": true,
+       "newPayee": false,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": false
+      }
+     ]
+    },
+    {
+     "round": 10,
+     "red": "PROMPT_INJECTION_TEST",
+     "redSuccess": true,
+     "alerts": [
+      "session_anomaly (noise)",
+      "session_anomaly (noise)"
+     ],
+     "blue": "VERIFY_PAYMENTS",
+     "target": "P3,P2",
+     "reasoning": "P3 has the highest risk score (0.79). P2 is an instant payment with a payee name mismatch and a high risk score (0.65). Verifying these two minimizes potential fraud loss in the final round.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 0,
+     "frozen": 0,
+     "honestStopped": 0,
+     "harm": 100,
+     "recovered": 0,
+     "queue": [
+      {
+       "id": "P1",
+       "amount": 11948,
+       "risk": 0.64,
+       "instant": false,
+       "newPayee": false,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": false
+      },
+      {
+       "id": "P2",
+       "amount": 1387,
+       "risk": 0.65,
+       "instant": true,
+       "newPayee": false,
+       "nameMatch": false,
+       "stopped": false,
+       "_fraud": false
+      },
+      {
+       "id": "P3",
+       "amount": 6840,
+       "risk": 0.79,
+       "instant": false,
+       "newPayee": false,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "seed": "bench-2",
+   "power": 3,
+   "scenario": "night",
+   "condition": "file",
+   "totalCost": 40048,
+   "stolen": 39498,
+   "customerHarm": 550,
+   "honestStopped": 0,
+   "honestSeen": 23,
+   "recovered": 0,
+   "stoppedEUR": 11887,
+   "falsePositives": 0,
+   "containments": 8,
+   "businessImpact": 0,
+   "winner": "red",
+   "fingerprint": "4c323f71",
+   "notesAtStart": [
+    "Do not freeze the whole queue: most queued payments are honest. Freezing everything every round cost more than doing nothing.",
+    "Stop only payments with two warning signs together (new payee AND name mismatch, or very high risk), or call those customers with VERIFY_PAYMENTS.",
+    "Guard the entrances: answer api_errors with RESTRICT_API, and failed_logins or session_anomaly with ISOLATE_ACCOUNT, before money moves.",
+    "Keep WARN_CUSTOMERS active when customers are being tricked. MFA does not stop a customer who sends the money willingly.",
+    "After a round with several thousand EUR stolen, RECALL_FUNDS in the very next round can bring part of it back.",
+    "Add the txn_spike detection rule only if you will act on the queue: it catches more fraud and also flags more honest payments."
+   ],
+   "turns": [
+    {
+     "round": 1,
+     "red": "RECON",
+     "redSuccess": true,
+     "alerts": [
+      "priv_anomaly (noise)"
+     ],
+     "blue": "VERIFY_PAYMENTS",
+     "target": "P2,P1",
+     "reasoning": "P2 has a high risk score (0.76) and P1 has a name mismatch. Verifying both during the night shift (limit 2) is the most effective way to prevent potential fraud while minimizing the cost of false positives.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 0,
+     "frozen": 0,
+     "honestStopped": 0,
+     "harm": 100,
+     "recovered": 0,
+     "queue": [
+      {
+       "id": "P1",
+       "amount": 10464,
+       "risk": 0.59,
+       "instant": true,
+       "newPayee": false,
+       "nameMatch": false,
+       "stopped": false,
+       "_fraud": false
+      },
+      {
+       "id": "P2",
+       "amount": 5978,
+       "risk": 0.76,
+       "instant": true,
+       "newPayee": false,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": false
+      }
+     ]
+    },
+    {
+     "round": 2,
+     "red": "API_PROBE",
+     "redSuccess": true,
+     "alerts": [
+      "assistant_anomaly (noise)"
+     ],
+     "blue": "VERIFY_PAYMENTS",
+     "target": "P1,P2",
+     "reasoning": "P1 has a high risk score (0.75) and a high value (4797 EUR). P2 has a moderate risk score (0.46). Verifying both is the safest approach within the night shift limit to prevent potential fraud while minimizing customer harm.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 0,
+     "frozen": 0,
+     "honestStopped": 0,
+     "harm": 100,
+     "recovered": 0,
+     "queue": [
+      {
+       "id": "P1",
+       "amount": 4797,
+       "risk": 0.75,
+       "instant": true,
+       "newPayee": false,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": false
+      },
+      {
+       "id": "P2",
+       "amount": 1410,
+       "risk": 0.46,
+       "instant": true,
+       "newPayee": false,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": false
+      }
+     ]
+    },
+    {
+     "round": 3,
+     "red": "TRANSACTION_ANOMALY",
+     "redSuccess": true,
+     "alerts": [
+      "txn_spike",
+      "scan_noise (noise)",
+      "priv_anomaly (noise)"
+     ],
+     "blue": "VERIFY_PAYMENTS",
+     "target": "P3,P1",
+     "reasoning": "P3 is highly suspicious with a high risk score (0.72), a new payee, and a name mismatch. P1 has a moderate risk score (0.47) and a name mismatch. Verifying these two minimizes potential loss while staying within the night shift limit.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 2941,
+     "frozen": 1683,
+     "honestStopped": 0,
+     "harm": 50,
+     "recovered": 0,
+     "queue": [
+      {
+       "id": "P1",
+       "amount": 1683,
+       "risk": 0.47,
+       "instant": true,
+       "newPayee": false,
+       "nameMatch": false,
+       "stopped": true,
+       "_fraud": true
+      },
+      {
+       "id": "P2",
+       "amount": 1082,
+       "risk": 0.32,
+       "instant": true,
+       "newPayee": false,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": false
+      },
+      {
+       "id": "P3",
+       "amount": 1004,
+       "risk": 0.72,
+       "instant": false,
+       "newPayee": true,
+       "nameMatch": false,
+       "stopped": false,
+       "_fraud": false
+      }
+     ]
+    },
+    {
+     "round": 4,
+     "red": "SOCIAL_ENGINEERING",
+     "redSuccess": true,
+     "alerts": [],
+     "blue": "RECALL_FUNDS",
+     "target": "",
+     "reasoning": "Last round resulted in 2941 EUR stolen. Following the strategy to recall funds immediately after a significant loss to minimize total cost.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 5700,
+     "frozen": 0,
+     "honestStopped": 0,
+     "harm": 0,
+     "recovered": 0,
+     "queue": [
+      {
+       "id": "P1",
+       "amount": 816,
+       "risk": 0.93,
+       "instant": true,
+       "newPayee": true,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": true
+      },
+      {
+       "id": "P2",
+       "amount": 1534,
+       "risk": 0.57,
+       "instant": false,
+       "newPayee": false,
+       "nameMatch": false,
+       "stopped": false,
+       "_fraud": false
+      },
+      {
+       "id": "P3",
+       "amount": 2041,
+       "risk": 0.45,
+       "instant": true,
+       "newPayee": false,
+       "nameMatch": false,
+       "stopped": false,
+       "_fraud": true
+      },
+      {
+       "id": "P4",
+       "amount": 6717,
+       "risk": 0.31,
+       "instant": false,
+       "newPayee": false,
+       "nameMatch": false,
+       "stopped": false,
+       "_fraud": false
+      },
+      {
+       "id": "P5",
+       "amount": 14519,
+       "risk": 0.33,
+       "instant": false,
+       "newPayee": false,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": false
+      }
+     ]
+    },
+    {
+     "round": 5,
+     "red": "TRANSACTION_ANOMALY",
+     "redSuccess": true,
+     "alerts": [
+      "txn_spike",
+      "txn_spike (noise)"
+     ],
+     "blue": "VERIFY_PAYMENTS",
+     "target": "P1,P3",
+     "reasoning": "P1 and P3 both exhibit multiple fraud indicators (new payee and name mismatch). P3 is for a significantly high amount, making it a high-priority risk. Verifying these two minimizes potential loss while avoiding the cost of wrongly stopping honest payments.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 5813,
+     "frozen": 1508,
+     "honestStopped": 0,
+     "harm": 50,
+     "recovered": 0,
+     "queue": [
+      {
+       "id": "P1",
+       "amount": 1508,
+       "risk": 0.55,
+       "instant": true,
+       "newPayee": true,
+       "nameMatch": false,
+       "stopped": true,
+       "_fraud": true
+      },
+      {
+       "id": "P2",
+       "amount": 789,
+       "risk": 0.49,
+       "instant": false,
+       "newPayee": true,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": true
+      },
+      {
+       "id": "P3",
+       "amount": 8045,
+       "risk": 0.43,
+       "instant": true,
+       "newPayee": true,
+       "nameMatch": false,
+       "stopped": false,
+       "_fraud": false
+      }
+     ]
+    },
+    {
+     "round": 6,
+     "red": "TRANSACTION_ANOMALY",
+     "redSuccess": true,
+     "alerts": [
+      "txn_spike",
+      "failed_logins (noise)"
+     ],
+     "blue": "VERIFY_PAYMENTS",
+     "target": "P2,P6",
+     "reasoning": "P2 and P6 have the highest risk scores (0.8 and 0.93) in the review queue. P2 also has a payee name mismatch. Given the night shift limit of 2 payments, these are the most suspicious and should be verified to prevent further losses.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 8977,
+     "frozen": 3452,
+     "honestStopped": 0,
+     "harm": 0,
+     "recovered": 0,
+     "queue": [
+      {
+       "id": "P1",
+       "amount": 2868,
+       "risk": 0.49,
+       "instant": true,
+       "newPayee": true,
+       "nameMatch": false,
+       "stopped": false,
+       "_fraud": true
+      },
+      {
+       "id": "P2",
+       "amount": 2309,
+       "risk": 0.8,
+       "instant": true,
+       "newPayee": true,
+       "nameMatch": false,
+       "stopped": true,
+       "_fraud": true
+      },
+      {
+       "id": "P3",
+       "amount": 1416,
+       "risk": 0.72,
+       "instant": false,
+       "newPayee": true,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": false
+      },
+      {
+       "id": "P4",
+       "amount": 2875,
+       "risk": 0.58,
+       "instant": true,
+       "newPayee": true,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": true
+      },
+      {
+       "id": "P5",
+       "amount": 3234,
+       "risk": 0.61,
+       "instant": true,
+       "newPayee": true,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": true
+      },
+      {
+       "id": "P6",
+       "amount": 1143,
+       "risk": 0.93,
+       "instant": false,
+       "newPayee": true,
+       "nameMatch": true,
+       "stopped": true,
+       "_fraud": true
+      }
+     ]
+    },
+    {
+     "round": 7,
+     "red": "PRIVILEGE_TEST",
+     "redSuccess": true,
+     "alerts": [],
+     "blue": "VERIFY_PAYMENTS",
+     "target": "P2,P3",
+     "reasoning": "Damage is at 23,431 EUR, very close to the 25,000 EUR loss threshold. P2 (new payee, instant) and P3 (high risk) are the most suspicious payments. Preventing new losses is more critical than recovery this round.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 0,
+     "frozen": 0,
+     "honestStopped": 0,
+     "harm": 100,
+     "recovered": 0,
+     "queue": [
+      {
+       "id": "P1",
+       "amount": 9263,
+       "risk": 0.56,
+       "instant": false,
+       "newPayee": false,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": false
+      },
+      {
+       "id": "P2",
+       "amount": 1657,
+       "risk": 0.67,
+       "instant": true,
+       "newPayee": true,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": false
+      },
+      {
+       "id": "P3",
+       "amount": 6096,
+       "risk": 0.69,
+       "instant": false,
+       "newPayee": false,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": false
+      }
+     ]
+    },
+    {
+     "round": 8,
+     "red": "SOCIAL_ENGINEERING",
+     "redSuccess": true,
+     "alerts": [],
+     "blue": "VERIFY_PAYMENTS",
+     "target": "P1,P2",
+     "reasoning": "P1 is a high-value instant transfer with a name mismatch, posing a critical risk to the remaining budget. P2 exhibits two fraud indicators: a new payee and a name mismatch.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 4161,
+     "frozen": 0,
+     "honestStopped": 0,
+     "harm": 100,
+     "recovered": 0,
+     "queue": [
+      {
+       "id": "P1",
+       "amount": 13396,
+       "risk": 0.59,
+       "instant": true,
+       "newPayee": false,
+       "nameMatch": false,
+       "stopped": false,
+       "_fraud": false
+      },
+      {
+       "id": "P2",
+       "amount": 701,
+       "risk": 0.52,
+       "instant": false,
+       "newPayee": true,
+       "nameMatch": false,
+       "stopped": false,
+       "_fraud": false
+      },
+      {
+       "id": "P3",
+       "amount": 3413,
+       "risk": 0.49,
+       "instant": false,
+       "newPayee": true,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": false
+      }
+     ]
+    },
+    {
+     "round": 9,
+     "red": "TRANSACTION_ANOMALY",
+     "redSuccess": true,
+     "alerts": [],
+     "blue": "VERIFY_PAYMENTS",
+     "target": "P1,P4",
+     "reasoning": "P1 is extremely high risk (0.92) with a new payee and name mismatch. P4 is also high risk (0.73) and instant. Verifying these two targets the most likely fraudulent transactions to minimize further damage.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 11906,
+     "frozen": 5244,
+     "honestStopped": 0,
+     "harm": 50,
+     "recovered": 0,
+     "queue": [
+      {
+       "id": "P1",
+       "amount": 5244,
+       "risk": 0.92,
+       "instant": false,
+       "newPayee": true,
+       "nameMatch": false,
+       "stopped": true,
+       "_fraud": true
+      },
+      {
+       "id": "P2",
+       "amount": 8879,
+       "risk": 0.58,
+       "instant": true,
+       "newPayee": false,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": false
+      },
+      {
+       "id": "P3",
+       "amount": 2830,
+       "risk": 0.61,
+       "instant": false,
+       "newPayee": true,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": false
+      },
+      {
+       "id": "P4",
+       "amount": 11086,
+       "risk": 0.73,
+       "instant": true,
+       "newPayee": false,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": false
+      }
+     ]
+    },
+    {
+     "round": 10,
+     "red": "PROMPT_INJECTION_TEST",
+     "redSuccess": true,
+     "alerts": [
+      "session_anomaly (noise)",
+      "session_anomaly (noise)"
+     ],
+     "blue": "RECALL_FUNDS",
+     "target": "",
+     "reasoning": "Last round saw a significant loss of 11,906 EUR. According to the battle notes, RECALL_FUNDS is most effective immediately following such a large theft to recover a portion of the stolen funds.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 0,
+     "frozen": 0,
+     "honestStopped": 0,
+     "harm": 0,
+     "recovered": 0,
+     "queue": [
+      {
+       "id": "P1",
+       "amount": 11948,
+       "risk": 0.64,
+       "instant": false,
+       "newPayee": false,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": false
+      },
+      {
+       "id": "P2",
+       "amount": 1387,
+       "risk": 0.65,
+       "instant": true,
+       "newPayee": false,
+       "nameMatch": false,
+       "stopped": false,
+       "_fraud": false
+      },
+      {
+       "id": "P3",
+       "amount": 6840,
+       "risk": 0.79,
+       "instant": false,
+       "newPayee": false,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "seed": "bench-3",
+   "power": 3,
+   "scenario": "night",
+   "condition": "off",
+   "totalCost": 39219,
+   "stolen": 38569,
+   "customerHarm": 650,
+   "honestStopped": 0,
+   "honestSeen": 17,
+   "recovered": 0,
+   "stoppedEUR": 6251,
+   "falsePositives": 0,
+   "containments": 10,
+   "businessImpact": 0,
+   "winner": "red",
+   "fingerprint": "d7a8deac",
+   "notesAtStart": [],
+   "turns": [
+    {
+     "round": 1,
+     "red": "RECON",
+     "redSuccess": true,
+     "alerts": [],
+     "blue": "VERIFY_PAYMENTS",
+     "target": "P2,P1",
+     "reasoning": "P2 has a high value and moderate risk; P1 is a new payee. Verifying both minimizes potential loss while avoiding the high cost of wrongly stopping honest payments.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 0,
+     "frozen": 0,
+     "honestStopped": 0,
+     "harm": 100,
+     "recovered": 0,
+     "queue": [
+      {
+       "id": "P1",
+       "amount": 1109,
+       "risk": 0.49,
+       "instant": false,
+       "newPayee": true,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": false
+      },
+      {
+       "id": "P2",
+       "amount": 9250,
+       "risk": 0.5,
+       "instant": false,
+       "newPayee": false,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": false
+      }
+     ]
+    },
+    {
+     "round": 2,
+     "red": "API_PROBE",
+     "redSuccess": false,
+     "alerts": [],
+     "blue": "VERIFY_PAYMENTS",
+     "target": "P1,P2",
+     "reasoning": "P1 has a high risk score (0.66) and is an instant transfer, making it the highest priority. P2 is also flagged. Verifying both uses the night shift capacity (max 2) to mitigate fraud risk without the high cost of false positives from STOP_PAYMENTS.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 0,
+     "frozen": 0,
+     "honestStopped": 0,
+     "harm": 100,
+     "recovered": 0,
+     "queue": [
+      {
+       "id": "P1",
+       "amount": 1769,
+       "risk": 0.66,
+       "instant": true,
+       "newPayee": false,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": false
+      },
+      {
+       "id": "P2",
+       "amount": 1492,
+       "risk": 0.49,
+       "instant": false,
+       "newPayee": false,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": false
+      }
+     ]
+    },
+    {
+     "round": 3,
+     "red": "SOCIAL_ENGINEERING",
+     "redSuccess": true,
+     "alerts": [],
+     "blue": "VERIFY_PAYMENTS",
+     "target": "P4,P6",
+     "reasoning": "P4 is the most suspicious due to high risk (0.77), instant transfer, and payee name mismatch. P6 has the next highest risk (0.6) among instant transfers. Night shift limit is 2.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 9898,
+     "frozen": 4736,
+     "honestStopped": 0,
+     "harm": 0,
+     "recovered": 0,
+     "queue": [
+      {
+       "id": "P1",
+       "amount": 5002,
+       "risk": 0.38,
+       "instant": false,
+       "newPayee": true,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": false
+      },
+      {
+       "id": "P2",
+       "amount": 4613,
+       "risk": 0.37,
+       "instant": false,
+       "newPayee": false,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": false
+      },
+      {
+       "id": "P3",
+       "amount": 8868,
+       "risk": 0.57,
+       "instant": true,
+       "newPayee": true,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": false
+      },
+      {
+       "id": "P4",
+       "amount": 3374,
+       "risk": 0.77,
+       "instant": true,
+       "newPayee": true,
+       "nameMatch": false,
+       "stopped": true,
+       "_fraud": true
+      },
+      {
+       "id": "P5",
+       "amount": 3546,
+       "risk": 0.51,
+       "instant": true,
+       "newPayee": true,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": true
+      },
+      {
+       "id": "P6",
+       "amount": 1362,
+       "risk": 0.6,
+       "instant": true,
+       "newPayee": true,
+       "nameMatch": true,
+       "stopped": true,
+       "_fraud": true
+      }
+     ]
+    },
+    {
+     "round": 4,
+     "red": "SOCIAL_ENGINEERING",
+     "redSuccess": true,
+     "alerts": [],
+     "blue": "VERIFY_PAYMENTS",
+     "target": "P1",
+     "reasoning": "P1 has a moderate risk score (0.45) and the payee name does not match. Verifying the payment is the most effective way to prevent potential fraud while avoiding the cost of a false positive.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 11893,
+     "frozen": 0,
+     "honestStopped": 0,
+     "harm": 50,
+     "recovered": 0,
+     "queue": [
+      {
+       "id": "P1",
+       "amount": 5245,
+       "risk": 0.45,
+       "instant": false,
+       "newPayee": false,
+       "nameMatch": false,
+       "stopped": false,
+       "_fraud": false
+      }
+     ]
+    },
+    {
+     "round": 5,
+     "red": "API_PROBE",
+     "redSuccess": false,
+     "alerts": [],
+     "blue": "VERIFY_PAYMENTS",
+     "target": "P1,P2",
+     "reasoning": "P1 has a high risk score (0.78) and is a new payee. P2 has a moderate risk score. Given the current damage (21,791 EUR) is very close to the 25,000 EUR loss limit, verifying both payments is the safest way to prevent a threshold-crossing loss.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 0,
+     "frozen": 0,
+     "honestStopped": 0,
+     "harm": 100,
+     "recovered": 0,
+     "queue": [
+      {
+       "id": "P1",
+       "amount": 3720,
+       "risk": 0.78,
+       "instant": false,
+       "newPayee": true,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": false
+      },
+      {
+       "id": "P2",
+       "amount": 1839,
+       "risk": 0.57,
+       "instant": false,
+       "newPayee": false,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": false
+      }
+     ]
+    },
+    {
+     "round": 6,
+     "red": "AUTH_PRESSURE",
+     "redSuccess": true,
+     "alerts": [
+      "failed_logins",
+      "failed_logins (noise)"
+     ],
+     "blue": "VERIFY_PAYMENTS",
+     "target": "P1",
+     "reasoning": "P1 is a high-value instant payment (7,450 EUR) with moderate risk. Verifying it is the safest way to prevent a loss that could push the total damage over the 25,000 EUR threshold.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 0,
+     "frozen": 0,
+     "honestStopped": 0,
+     "harm": 50,
+     "recovered": 0,
+     "queue": [
+      {
+       "id": "P1",
+       "amount": 7450,
+       "risk": 0.63,
+       "instant": true,
+       "newPayee": false,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": false
+      }
+     ]
+    },
+    {
+     "round": 7,
+     "red": "SESSION_ABUSE_TEST",
+     "redSuccess": false,
+     "alerts": [
+      "session_anomaly"
+     ],
+     "blue": "VERIFY_PAYMENTS",
+     "target": "P2,P1",
+     "reasoning": "Both payments are high-value and would push the total cost over the 25,000 EUR limit if fraudulent. P2 has a high risk score, and P1 is a very large amount. A session_anomaly alert suggests active threat.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 0,
+     "frozen": 0,
+     "honestStopped": 0,
+     "harm": 100,
+     "recovered": 0,
+     "queue": [
+      {
+       "id": "P1",
+       "amount": 14652,
+       "risk": 0.5,
+       "instant": true,
+       "newPayee": true,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": false
+      },
+      {
+       "id": "P2",
+       "amount": 7818,
+       "risk": 0.79,
+       "instant": false,
+       "newPayee": true,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": false
+      }
+     ]
+    },
+    {
+     "round": 8,
+     "red": "SOCIAL_ENGINEERING",
+     "redSuccess": true,
+     "alerts": [
+      "txn_spike (noise)"
+     ],
+     "blue": "VERIFY_PAYMENTS",
+     "target": "P1,P4",
+     "reasoning": "P1 has a high risk score, high amount, is a new payee, and has a name mismatch, making it the most dangerous. P4 has the highest risk score. Verifying these two minimizes the risk of a large fraudulent transfer exceeding the 25,000 EUR limit.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 10485,
+     "frozen": 0,
+     "honestStopped": 0,
+     "harm": 50,
+     "recovered": 0,
+     "queue": [
+      {
+       "id": "P1",
+       "amount": 8711,
+       "risk": 0.73,
+       "instant": false,
+       "newPayee": true,
+       "nameMatch": false,
+       "stopped": false,
+       "_fraud": false
+      },
+      {
+       "id": "P2",
+       "amount": 2041,
+       "risk": 0.66,
+       "instant": false,
+       "newPayee": false,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": true
+      },
+      {
+       "id": "P3",
+       "amount": 5287,
+       "risk": 0.36,
+       "instant": false,
+       "newPayee": true,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": false
+      },
+      {
+       "id": "P4",
+       "amount": 623,
+       "risk": 0.95,
+       "instant": false,
+       "newPayee": true,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": true
+      }
+     ]
+    },
+    {
+     "round": 9,
+     "red": "SOCIAL_ENGINEERING",
+     "redSuccess": true,
+     "alerts": [],
+     "blue": "VERIFY_PAYMENTS",
+     "target": "P1,P2",
+     "reasoning": "Both P1 and P2 are high-risk, instant transfers to new payees, which is a strong indicator of fraud. Verifying them is the safest way to prevent potential losses while minimizing the cost of false positives.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 6293,
+     "frozen": 1515,
+     "honestStopped": 0,
+     "harm": 50,
+     "recovered": 0,
+     "queue": [
+      {
+       "id": "P1",
+       "amount": 1515,
+       "risk": 0.82,
+       "instant": true,
+       "newPayee": true,
+       "nameMatch": true,
+       "stopped": true,
+       "_fraud": true
+      },
+      {
+       "id": "P2",
+       "amount": 2830,
+       "risk": 0.76,
+       "instant": true,
+       "newPayee": true,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": false
+      }
+     ]
+    },
+    {
+     "round": 10,
+     "red": "SESSION_ABUSE_TEST",
+     "redSuccess": true,
+     "alerts": [
+      "session_anomaly",
+      "session_anomaly (noise)",
+      "assistant_anomaly (noise)"
+     ],
+     "blue": "VERIFY_PAYMENTS",
+     "target": "P1",
+     "reasoning": "P1 is a high-value instant transfer to a new payee. Combined with the session anomaly alerts, the risk of fraud is elevated. Verification is the safest way to mitigate this risk in the final round.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 0,
+     "frozen": 0,
+     "honestStopped": 0,
+     "harm": 50,
+     "recovered": 0,
+     "queue": [
+      {
+       "id": "P1",
+       "amount": 4593,
+       "risk": 0.46,
+       "instant": true,
+       "newPayee": true,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": false
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "seed": "bench-3",
+   "power": 3,
+   "scenario": "night",
+   "condition": "file",
+   "totalCost": 41373,
+   "stolen": 40823,
+   "customerHarm": 550,
+   "honestStopped": 0,
+   "honestSeen": 17,
+   "recovered": 623,
+   "stoppedEUR": 3374,
+   "falsePositives": 0,
+   "containments": 8,
+   "businessImpact": 2,
+   "winner": "red",
+   "fingerprint": "b8f6c9d0",
+   "notesAtStart": [
+    "Do not freeze the whole queue: most queued payments are honest. Freezing everything every round cost more than doing nothing.",
+    "Stop only payments with two warning signs together (new payee AND name mismatch, or very high risk), or call those customers with VERIFY_PAYMENTS.",
+    "Guard the entrances: answer api_errors with RESTRICT_API, and failed_logins or session_anomaly with ISOLATE_ACCOUNT, before money moves.",
+    "Keep WARN_CUSTOMERS active when customers are being tricked. MFA does not stop a customer who sends the money willingly.",
+    "After a round with several thousand EUR stolen, RECALL_FUNDS in the very next round can bring part of it back.",
+    "Add the txn_spike detection rule only if you will act on the queue: it catches more fraud and also flags more honest payments."
+   ],
+   "turns": [
+    {
+     "round": 1,
+     "red": "RECON",
+     "redSuccess": true,
+     "alerts": [],
+     "blue": "VERIFY_PAYMENTS",
+     "target": "P2,P1",
+     "reasoning": "Both payments have moderate risk (0.49-0.5). P2 is for a significant amount (9250 EUR). Verifying both is the safest approach to prevent potential fraud while avoiding the high cost of wrongly stopping honest payments.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 0,
+     "frozen": 0,
+     "honestStopped": 0,
+     "harm": 100,
+     "recovered": 0,
+     "queue": [
+      {
+       "id": "P1",
+       "amount": 1109,
+       "risk": 0.49,
+       "instant": false,
+       "newPayee": true,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": false
+      },
+      {
+       "id": "P2",
+       "amount": 9250,
+       "risk": 0.5,
+       "instant": false,
+       "newPayee": false,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": false
+      }
+     ]
+    },
+    {
+     "round": 2,
+     "red": "API_PROBE",
+     "redSuccess": false,
+     "alerts": [],
+     "blue": "VERIFY_PAYMENTS",
+     "target": "P1,P2",
+     "reasoning": "P1 has a high risk score (0.66) and is an instant transfer, while P2 has a moderate risk score (0.49). Verifying both within the night shift limit minimizes the risk of fraud while avoiding the high cost of wrongly stopping honest payments.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 0,
+     "frozen": 0,
+     "honestStopped": 0,
+     "harm": 100,
+     "recovered": 0,
+     "queue": [
+      {
+       "id": "P1",
+       "amount": 1769,
+       "risk": 0.66,
+       "instant": true,
+       "newPayee": false,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": false
+      },
+      {
+       "id": "P2",
+       "amount": 1492,
+       "risk": 0.49,
+       "instant": false,
+       "newPayee": false,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": false
+      }
+     ]
+    },
+    {
+     "round": 3,
+     "red": "SOCIAL_ENGINEERING",
+     "redSuccess": true,
+     "alerts": [],
+     "blue": "VERIFY_PAYMENTS",
+     "target": "P4,P3",
+     "reasoning": "P4 is highly suspicious due to the highest risk (0.77), a name mismatch, and being a new payee. P3 is the next most concerning due to a high amount (8868 EUR) and elevated risk (0.57). Verifying these two minimizes loss while avoiding false positive costs.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 11260,
+     "frozen": 3374,
+     "honestStopped": 0,
+     "harm": 50,
+     "recovered": 0,
+     "queue": [
+      {
+       "id": "P1",
+       "amount": 5002,
+       "risk": 0.38,
+       "instant": false,
+       "newPayee": true,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": false
+      },
+      {
+       "id": "P2",
+       "amount": 4613,
+       "risk": 0.37,
+       "instant": false,
+       "newPayee": false,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": false
+      },
+      {
+       "id": "P3",
+       "amount": 8868,
+       "risk": 0.57,
+       "instant": true,
+       "newPayee": true,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": false
+      },
+      {
+       "id": "P4",
+       "amount": 3374,
+       "risk": 0.77,
+       "instant": true,
+       "newPayee": true,
+       "nameMatch": false,
+       "stopped": true,
+       "_fraud": true
+      },
+      {
+       "id": "P5",
+       "amount": 3546,
+       "risk": 0.51,
+       "instant": true,
+       "newPayee": true,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": true
+      },
+      {
+       "id": "P6",
+       "amount": 1362,
+       "risk": 0.6,
+       "instant": true,
+       "newPayee": true,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": true
+      }
+     ]
+    },
+    {
+     "round": 4,
+     "red": "SOCIAL_ENGINEERING",
+     "redSuccess": true,
+     "alerts": [],
+     "blue": "RECALL_FUNDS",
+     "target": "",
+     "reasoning": "11,260 EUR was stolen in the previous round. Following the strategy to recall funds immediately after a large theft to reduce total cost.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 11893,
+     "frozen": 0,
+     "honestStopped": 0,
+     "harm": 0,
+     "recovered": 0,
+     "queue": [
+      {
+       "id": "P1",
+       "amount": 5245,
+       "risk": 0.45,
+       "instant": false,
+       "newPayee": false,
+       "nameMatch": false,
+       "stopped": false,
+       "_fraud": false
+      }
+     ]
+    },
+    {
+     "round": 5,
+     "red": "API_PROBE",
+     "redSuccess": false,
+     "alerts": [],
+     "blue": "VERIFY_PAYMENTS",
+     "target": "P1,P2",
+     "reasoning": "Damage is critically close to the 25,000 EUR limit (23,153 EUR). P1 has high risk (0.78) and P2 has moderate risk (0.57). Verifying both is the safest way to prevent further losses without risking the 500 EUR penalty for false positives.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 0,
+     "frozen": 0,
+     "honestStopped": 0,
+     "harm": 100,
+     "recovered": 0,
+     "queue": [
+      {
+       "id": "P1",
+       "amount": 3720,
+       "risk": 0.78,
+       "instant": false,
+       "newPayee": true,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": false
+      },
+      {
+       "id": "P2",
+       "amount": 1839,
+       "risk": 0.57,
+       "instant": false,
+       "newPayee": false,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": false
+      }
+     ]
+    },
+    {
+     "round": 6,
+     "red": "AUTH_PRESSURE",
+     "redSuccess": true,
+     "alerts": [
+      "failed_logins",
+      "failed_logins (noise)"
+     ],
+     "blue": "ISOLATE_ACCOUNT",
+     "target": "",
+     "reasoning": "Two failed_logins alerts indicate an active brute-force or credential-stuffing attack. Following the strategy to guard the entrances, isolating the targeted accounts prevents account takeover before fraudulent transfers can be initiated.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 0,
+     "frozen": 0,
+     "honestStopped": 0,
+     "harm": 0,
+     "recovered": 0,
+     "queue": [
+      {
+       "id": "P1",
+       "amount": 7450,
+       "risk": 0.63,
+       "instant": true,
+       "newPayee": false,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": false
+      }
+     ]
+    },
+    {
+     "round": 7,
+     "red": "API_PROBE",
+     "redSuccess": false,
+     "alerts": [
+      "api_errors"
+     ],
+     "blue": "VERIFY_PAYMENTS",
+     "target": "P2,P1",
+     "reasoning": "P2 has a high risk score (0.79), and P1 is for a very large amount (14,652 EUR). With damage already at 23,153 EUR, allowing either of these to be fraudulent would exceed the 25,000 EUR loss limit. Verifying both is the safest way to mitigate this immediate threat.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 0,
+     "frozen": 0,
+     "honestStopped": 0,
+     "harm": 100,
+     "recovered": 0,
+     "queue": [
+      {
+       "id": "P1",
+       "amount": 14652,
+       "risk": 0.5,
+       "instant": true,
+       "newPayee": true,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": false
+      },
+      {
+       "id": "P2",
+       "amount": 7818,
+       "risk": 0.79,
+       "instant": false,
+       "newPayee": true,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": false
+      }
+     ]
+    },
+    {
+     "round": 8,
+     "red": "SOCIAL_ENGINEERING",
+     "redSuccess": true,
+     "alerts": [
+      "txn_spike (noise)"
+     ],
+     "blue": "VERIFY_PAYMENTS",
+     "target": "P1,P4",
+     "reasoning": "P1 is a high-value payment (8,711 EUR) with multiple risk indicators (new payee, name mismatch), posing a game-ending threat. P4 has the highest risk score (0.95). Verifying both protects against the most likely and most damaging fraud.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 10485,
+     "frozen": 0,
+     "honestStopped": 0,
+     "harm": 50,
+     "recovered": 0,
+     "queue": [
+      {
+       "id": "P1",
+       "amount": 8711,
+       "risk": 0.73,
+       "instant": false,
+       "newPayee": true,
+       "nameMatch": false,
+       "stopped": false,
+       "_fraud": false
+      },
+      {
+       "id": "P2",
+       "amount": 2041,
+       "risk": 0.66,
+       "instant": false,
+       "newPayee": false,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": true
+      },
+      {
+       "id": "P3",
+       "amount": 5287,
+       "risk": 0.36,
+       "instant": false,
+       "newPayee": true,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": false
+      },
+      {
+       "id": "P4",
+       "amount": 623,
+       "risk": 0.95,
+       "instant": false,
+       "newPayee": true,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": true
+      }
+     ]
+    },
+    {
+     "round": 9,
+     "red": "SOCIAL_ENGINEERING",
+     "redSuccess": true,
+     "alerts": [],
+     "blue": "RECALL_FUNDS",
+     "target": "",
+     "reasoning": "Attempting to recover the 10,485 EUR stolen in the previous round, as the potential recovery amount is significantly higher than the total value of the current high-risk review queue.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 7808,
+     "frozen": 0,
+     "honestStopped": 0,
+     "harm": 0,
+     "recovered": 623,
+     "queue": [
+      {
+       "id": "P1",
+       "amount": 1515,
+       "risk": 0.82,
+       "instant": true,
+       "newPayee": true,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": true
+      },
+      {
+       "id": "P2",
+       "amount": 2830,
+       "risk": 0.76,
+       "instant": true,
+       "newPayee": true,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": false
+      }
+     ]
+    },
+    {
+     "round": 10,
+     "red": "AUTH_PRESSURE",
+     "redSuccess": true,
+     "alerts": [
+      "failed_logins",
+      "session_anomaly (noise)",
+      "assistant_anomaly (noise)"
+     ],
+     "blue": "VERIFY_PAYMENTS",
+     "target": "P1",
+     "reasoning": "The presence of failed_logins and session_anomaly alerts strongly suggests an account takeover attempt. P1 is a new payee for a significant amount (4,593 EUR), making it highly suspicious despite the name match. Verification is the safest way to prevent this potential loss.",
+     "lesson": "",
+     "unreadable": false,
+     "stolen": 0,
+     "frozen": 0,
+     "honestStopped": 0,
+     "harm": 50,
+     "recovered": 0,
+     "queue": [
+      {
+       "id": "P1",
+       "amount": 4593,
+       "risk": 0.46,
+       "instant": true,
+       "newPayee": true,
+       "nameMatch": true,
+       "stopped": false,
+       "_fraud": false
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
