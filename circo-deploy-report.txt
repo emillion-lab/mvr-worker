@@ -1,25 +1,24 @@
-== CIRCO deploy Fri Dec 25 04:55:39 UTC 2026 ==
-CIRCO commit: d6be125
+== CIRCO deploy Sat Dec 26 08:20:57 UTC 2026 ==
+CIRCO commit: 655499a
 --- wrangler (tail) ---
 
  ⛅️ wrangler 4.177.0
 ────────────────────
-Total Upload: 81.14 KiB / gzip: 23.33 KiB
-Worker Startup Time: 1 ms
+Total Upload: 81.78 KiB / gzip: 23.55 KiB
 Your Worker has access to the following bindings:
 Binding              Resource            
 env.HUB (Hub)        Durable Object      
 env.ROOM (Room)      Durable Object      
 env.AI               AI                  
 
-Uploaded circo (1.42 sec)
-Deployed circo triggers (0.67 sec)
+Uploaded circo (1.14 sec)
+Deployed circo triggers (0.61 sec)
   https://circo.mihov-emil.workers.dev
   schedule: */10 * * * *
-Current Version ID: 4786f040-7e71-4c7a-b42b-a44f7780a4d2
+Current Version ID: 3c6fbc8f-d935-44c7-a60a-334c26dd44f2
 
 Cloudflare collects anonymous telemetry about your usage of Wrangler. Learn more at https://github.com/cloudflare/workers-sdk/tree/main/packages/wrangler/telemetry.md
 --- GET /health ---
-{"ok":true,"service":"circo","time":1798174547516}
+{"ok":true,"service":"circo","time":1798273265925}
 --- GET /api/rooms ---
 {"rooms":[{"id":"sofia","official":true,"open":true,"people":0,"ai":true},{"id":"plovdiv","official":true,"open":true,"people":0,"ai":true},{"id":"london","official":true,"open":true,"people":0,"ai":true},{"id":"global","official":true,"open":true,"people":0,"ai":true},{"id":"night","official":true,"open":true,"people":0,"ai":true},{"id":"dating","official":true,"open":false,"people":0,"ai":false}
