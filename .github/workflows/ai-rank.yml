@@ -4,6 +4,13 @@ name: AI rank (same tasks for every model)
 # Worker-ът приема само номер на задача, не текст, и иска еднократен ключ. BgGPT се вика с тайната BGGPT_API_KEY.
 on:
   workflow_dispatch:
+    inputs:
+      start:
+        description: 'От коя задача (0 = отначало, 10 = втората половина)'
+        default: '0'
+      limit:
+        description: 'Таван неврони'
+        default: '3700'
 
 permissions:
   contents: write
@@ -39,6 +46,8 @@ jobs:
           BGGPT_API_KEY: ${{ secrets.BGGPT_API_KEY }}
           WORKER_URL: https://ai-rank-temp.mihov-emil.workers.dev
           OUT_DIR: ${{ github.workspace }}/arena-benchmark/rank
+          START_TASK: ${{ inputs.start }}
+          NEURON_LIMIT: ${{ inputs.limit }}
         run: node run.mjs
       - name: Delete temporary Worker
         if: always()
