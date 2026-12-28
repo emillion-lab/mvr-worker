@@ -1,0 +1,59 @@
+name: AI plan (blind vote)
+
+# Ръчно пускане. Качва временен Worker "ai-plan-temp" (само заради безплатните модели), всеки модел дава идея и оценява чуждите и го изтрива.
+# Worker-ът иска еднократен ключ. BgGPT се вика с тайната BGGPT_API_KEY.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: arena-benchmark
+
+jobs:
+  rank:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      CLOUDFLARE_ACCOUNT_ID: 74820d71c551391ce31d309c2fcb091c
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Fetch code
+        run: |
+          git clone --depth 1 https://github.com/emillion-lab/ai-cyber-arena.git /tmp/arena
+          git clone --depth 1 https://github.com/emillion-lab/CIRCO.git /tmp/arena/tools/plan/circo
+      - name: Deploy temporary Worker
+        working-directory: /tmp/arena/tools/plan
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: |
+          K=$(openssl rand -hex 24); echo "::add-mask::$K"; echo "RUN_KEY=$K" >> "$GITHUB_ENV"
+          npx --yes wrangler@4 deploy --var "RUN_KEY:$K" > /tmp/deploy.log 2>&1 || { grep -v "$K" /tmp/deploy.log | tail -20; exit 1; }
+          sleep 20
+      - name: Run
+        working-directory: /tmp/arena/tools/plan
+        env:
+          BGGPT_API_KEY: ${{ secrets.BGGPT_API_KEY }}
+          WORKER_URL: https://ai-plan-temp.mihov-emil.workers.dev
+          OUT_DIR: ${{ github.workspace }}/arena-benchmark/plan
+        run: node run.mjs
+      - name: Delete temporary Worker
+        if: always()
+        working-directory: /tmp/arena/tools/plan
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+        run: npx --yes wrangler@4 delete --name ai-plan-temp --force 2>&1 | tail -3
+      - name: Save results
+        if: always()
+        run: |
+          mkdir -p arena-benchmark/plan
+          curl -s -o /dev/null -w "after delete: %{http_code}\n" https://ai-plan-temp.mihov-emil.workers.dev/ > arena-benchmark/plan/cleanup.txt || true
+          git config user.name "ci"
+          git config user.email "ci@emillion-lab"
+          git add arena-benchmark/plan
+          git commit -m "ai plan results [skip ci]" || exit 0
+          git pull --rebase --autostash
+          git push
