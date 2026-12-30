@@ -1,7 +1,7 @@
-name: BgGPT job sources brainstorm
+name: BgGPT reserve reader test
 
-# Ръчно пускане. BgGPT предлага сайтове за обяви и честни начини да не се изпусне обява. В въпросите няма лични данни.
-# Ключът отива само към api.bggpt.ai; не се печата и не се записва.
+# Ръчно пускане. Проверява дали BgGPT може да чете обяви като резерва на страницата JOB (през ai-workshop /api/bggpt).
+# Ключът не се печата и не се записва. Записват се само точки, секунди и заглавия на публични обяви.
 on:
   workflow_dispatch:
 
@@ -13,41 +13,46 @@ concurrency: arena-benchmark
 jobs:
   run:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Ask
+      - name: Fetch JOB
+        run: git clone --depth 1 https://github.com/emillion-lab/JOB.git /tmp/job
+      - name: Read
         env:
           BGGPT_API_KEY: ${{ secrets.BGGPT_API_KEY }}
-          OUT_DIR: ${{ github.workspace }}/arena-benchmark/jobs
         run: |
-          cat > /tmp/ask.mjs <<'SCRIPT'
+          cat > /tmp/read.mjs <<'SCRIPT'
           import { writeFileSync, mkdirSync } from 'node:fs';
-          const { BGGPT_API_KEY, OUT_DIR = 'out' } = process.env;
-          const KNOWN = 'jobs.bg, zaplata.bg, dev.bg, remotely.bg, weworkremotely.com, euremotejobs.com, himalayas.app, jobgether.com, freehire.me, EURES, englishjobsearch.ch, swissdevjobs.ch, iamexpat.ch, jobswithoutgerman.de, arbeitnow, moovijob.com, jobs.ch, jobup.ch, linkedin.com, indeed, talent.com, adzuna, remoteok, remotive';
-          const Q = {
-            sites: `List 25 real websites that publish job advertisements in English for IT service management, IT operations, service delivery, IT project management or AI adoption, for work in Switzerland, Luxembourg, Bulgaria or remote inside the EU. Prefer niche boards, international organisations, regional portals, recruiters with an open vacancy page, and company career systems that offer a public API or RSS feed. Skip these known ones: ${KNOWN}. Only sites you are sure exist. Reply with ONLY a JSON array: [{"domain":"","country":"ch|lu|bg|eu","why":"max 12 words","feed":"address of a public API or RSS if you know one, else empty"}]`,
-            bulgaria: `Изброй 20 истински сайта или страници за кариери с обяви за работа в България за управление на ИТ услуги, ИТ операции, проекти или внедряване на ИИ: по-малки сайтове, агенции за подбор и големи фирми с ИТ центрове в София. Без: jobs.bg, zaplata.bg, dev.bg, remotely.bg. Само такива, за които си сигурен. Отговори САМО с JSON масив: [{"domain":"","country":"bg","why":"до 12 думи","feed":""}]`,
-            method: `A person has his own Android browser app. It can open job pages visibly, one by one, and AI reads each advertisement. It obeys robots.txt and stops when a site refuses. Some big job boards forbid automated reading. Propose 8 practical, honest ways not to miss good advertisements from those boards WITHOUT breaking their rules or hiding that a program is reading (for example e-mail alerts, finding the same vacancy on the employer's own page, the person scrolling while the app reads what is on his screen at his tap). For each: what to build, why it is allowed, main weakness. Under 45 words each. Numbered list.`
-          };
-          const strip = t => String(t || '').replace(/<think>[\s\S]*?<\/think>/g, '').trim();
-          const bg = model => async q => { const r = await fetch('https://api.bggpt.ai/v1/chat/completions', { method: 'POST', signal: AbortSignal.timeout(170e3), headers: { authorization: `Bearer ${BGGPT_API_KEY}`, 'content-type': 'application/json' }, body: JSON.stringify({ model, messages: [{ role: 'user', content: q }], temperature: 0.4, max_tokens: 5000 }) }); const b = await r.text(); if (!r.ok) throw new Error('http ' + r.status + ' ' + b.slice(0, 120)); return strip(JSON.parse(b).choices?.[0]?.message?.content); };
-          const shop = model => async q => { const r = await fetch('https://ai-workshop.mihov-emil.workers.dev/api/complete', { method: 'POST', signal: AbortSignal.timeout(170e3), headers: { 'content-type': 'application/json' }, body: JSON.stringify({ model, messages: [{ role: 'user', content: q }], max_tokens: 3800 }) }); const d = await r.json(); if (!r.ok) throw new Error('http ' + r.status); return strip(d.text); };
-          const MODELS = BGGPT_API_KEY ? ['BgGPT-4-G4-31B', 'BgGPT-4-Q3.8-27B'].map(m => [m, bg(m)]) : (process.env.SHOP || '').split(',').map(m => [m, shop(m)]);
+          import * as M from '/tmp/job/docs/match.mjs';
+          const API = 'https://ai-workshop.mihov-emil.workers.dev', sleep = ms => new Promise(r => setTimeout(r, ms));
+          const who = { goal: 'IT service management, service delivery, AI adoption', about: '20 years of enterprise IT service management, ITIL, PRINCE2', languages: 'български, английски', words: ['service delivery manager', 'IT service manager'], exclude: [], places: ['ch'], remote: false, days: 60 };
+          const d = await (await fetch(API + '/api/jobs/search?q=service+delivery+manager&countries=ch&languages=en')).json();
+          const picked = [...d.jobs.slice(0, 4), ...(await (await fetch(API + '/api/jobs/search?q=electrician&countries=ch&languages=en')).json()).jobs.slice(0, 2)];
           const out = [];
-          await Promise.all(MODELS.map(async ([model, call]) => { for (const [k, q] of Object.entries(Q)) { const t0 = Date.now(), row = { model, k }; for (let n = 0; n < 2 && !row.text; n++) { try { row.text = await call(q); } catch (e) { row.error = String(e.message || e).slice(0, 200); await new Promise(r => setTimeout(r, 15e3)); } } row.sec = Math.round((Date.now() - t0) / 1000); out.push(row); console.log(model, k, row.sec, row.text?.length, row.error || ''); } }));
-          mkdirSync(OUT_DIR, { recursive: true });
-          writeFileSync(`${OUT_DIR}/ideas-jobs.json`, JSON.stringify(out, null, 1));
+          await Promise.all(['BgGPT-4-G4-31B', 'BgGPT-4-Q3.8-27B'].map(async model => {
+            for (const job of picked) {
+              const t0 = Date.now(), row = { model, title: job.title };
+              try {
+                const r = await fetch(API + '/api/bggpt', { method: 'POST', headers: { 'content-type': 'application/json', 'X-User-BgGPT-Key': process.env.BGGPT_API_KEY }, body: JSON.stringify({ model, messages: [{ role: 'system', content: M.adRules(who) }, { role: 'user', content: M.adText(job) }] }) });
+                const a = await r.json(); row.status = r.status; row.error = a.error;
+                if (r.ok) { const v = M.verdict(M.firstJson(a.text), job, who); row.score = v.score; row.role = v.role; row.reason = v.reason; }
+              } catch (e) { row.error = String(e.message).slice(0, 80); }
+              row.sec = Math.round((Date.now() - t0) / 1000); out.push(row); await sleep(6000);
+            }
+          }));
+          mkdirSync('arena-benchmark/jobs', { recursive: true });
+          writeFileSync('arena-benchmark/jobs/reserve.json', JSON.stringify(out, null, 1));
           SCRIPT
-          node /tmp/ask.mjs
+          node /tmp/read.mjs
       - name: Save results
         run: |
           git config user.name "ci"
           git config user.email "ci@emillion-lab"
           git add arena-benchmark/jobs
-          git commit -m "bggpt job sources [skip ci]" || exit 0
+          git commit -m "bggpt reserve reader results [skip ci]" || exit 0
           git pull --rebase --autostash
           git push
