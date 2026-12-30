@@ -1,0 +1,110 @@
+[
+ {
+  "model": "BgGPT-4-Q3.8-27B",
+  "title": "Service Delivery Manager",
+  "status": 200,
+  "score": 39,
+  "role": 5,
+  "reason": "Заглавието съвпада и delivery management опитът пасва, но липсва специфичен опит в security услуги (pentest, GRC, SOC) и pre-sales за security.",
+  "sec": 6
+ },
+ {
+  "model": "BgGPT-4-G4-31B",
+  "title": "Service Delivery Manager",
+  "status": 200,
+  "score": 55,
+  "role": 8,
+  "reason": "Кандидатът има богат опит в управлението на услуги, но липсва изискуемият опит в предварителните продажби и сферата на киберсигурността.",
+  "sec": 12
+ },
+ {
+  "model": "BgGPT-4-Q3.8-27B",
+  "title": "Service Delivery Manager",
+  "status": 200,
+  "score": 78,
+  "role": 9,
+  "reason": "Ролята е точно Service Delivery Manager, съвпадаща с 20 г. опит. Липсва опит в банковия/финансовия сектор, който е изискване.",
+  "sec": 5
+ },
+ {
+  "model": "BgGPT-4-G4-31B",
+  "title": "Service Delivery Manager",
+  "status": 200,
+  "score": 77,
+  "role": 9,
+  "reason": "Кандидатът има 20 години опит като SDM и ITIL сертификат, но липсва опит в банковия сектор и не е посочена готовност за дежурства.",
+  "sec": 10
+ },
+ {
+  "model": "BgGPT-4-Q3.8-27B",
+  "title": "Service Delivery Manager (English, German)",
+  "status": 200,
+  "score": 25,
+  "role": 9,
+  "reason": "Длъжностите (управление на екипи за IT service delivery, SLA, прегледи на услуги, ескалации) съвпадат с 20-годишния опит. Липсва: владеене на немски език.",
+  "sec": 6
+ },
+ {
+  "model": "BgGPT-4-Q3.8-27B",
+  "title": "Senior LIMS and Service Delivery Manager",
+  "status": 200,
+  "score": 45,
+  "role": 5,
+  "reason": "Управлението на доставката на услуги (ITIL, SLA, инциденти/промени) съвпада, но липсват опит с LIMS, софтуерна разработка и регулирана лабораторна среда.",
+  "sec": 5
+ },
+ {
+  "model": "BgGPT-4-G4-31B",
+  "title": "Service Delivery Manager (English, German)",
+  "status": 200,
+  "score": 25,
+  "role": 10,
+  "reason": "Опитът и уменията на кандидата съвпадат напълно с изискванията за управление на услуги и екипи, но липсва владеене на немски език.",
+  "sec": 12
+ },
+ {
+  "model": "BgGPT-4-Q3.8-27B",
+  "title": "Electrician II",
+  "status": 200,
+  "score": 2,
+  "role": 0,
+  "reason": "Позицията е за електротехник във фармацевтично производство. Кандидатът е IT service manager без електротехническа квалификация и опит.",
+  "sec": 5
+ },
+ {
+  "model": "BgGPT-4-Q3.8-27B",
+  "title": "Electrician / Electrical Tester",
+  "status": 200,
+  "score": 0,
+  "role": 0,
+  "reason": "Ролята е електротехник/EICR тестер – напълно различна професия от ИТ управление на услуги. Няма припокриване в задълженията.",
+  "sec": 4
+ },
+ {
+  "model": "BgGPT-4-G4-31B",
+  "title": "Senior LIMS and Service Delivery Manager",
+  "status": 200,
+  "score": 47,
+  "role": 5,
+  "reason": "Кандидатът има силен опит в ITSM и управлението на услуги, но липсва задължителният опит с LIMS системи и регулирани лабораторни среди.",
+  "sec": 9
+ },
+ {
+  "model": "BgGPT-4-G4-31B",
+  "title": "Electrician II",
+  "status": 200,
+  "score": 0,
+  "role": 0,
+  "reason": "Кандидатът е ИТ мениджър, а позицията е за електротехник. Липсват всички технически квалификации и опит в електротехниката.",
+  "sec": 8
+ },
+ {
+  "model": "BgGPT-4-G4-31B",
+  "title": "Electrician / Electrical Tester",
+  "status": 200,
+  "score": 0,
+  "role": 0,
+  "reason": "Кандидатът има опит в ИТ управлението на услуги, а позицията е за електротехник, което е напълно различна професионална област.",
+  "sec": 7
+ }
+]
