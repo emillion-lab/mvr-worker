@@ -1,0 +1,36 @@
+name: BgGPT job ads test
+
+# Ръчно пускане. Сравнява BgGPT с моделите на AI Workshop върху едни и същи обяви (код: JOB/tools/bggpt-jobs.mjs).
+# Ключът отива само към api.bggpt.ai; не се печата и не се записва. Резултатът се записва шифрован.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency: arena-benchmark
+
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Fetch JOB
+        run: git clone --depth 1 https://github.com/emillion-lab/JOB.git /tmp/job
+      - name: Run
+        env:
+          BGGPT_API_KEY: ${{ secrets.BGGPT_API_KEY }}
+          OUT_DIR: ${{ github.workspace }}/arena-benchmark/jobs
+        run: node /tmp/job/tools/bggpt-jobs.mjs
+      - name: Save results
+        run: |
+          git config user.name "ci"
+          git config user.email "ci@emillion-lab"
+          git add arena-benchmark/jobs
+          git commit -m "bggpt job ads results [skip ci]" || exit 0
+          git pull --rebase --autostash
+          git push
