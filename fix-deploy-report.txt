@@ -1,17 +1,17 @@
-== FIX deploy Thu Dec 31 20:15:59 UTC 2026 ==
+== FIX deploy Thu Dec 31 21:23:29 UTC 2026 ==
 env.MAX_R2_BYTES ("4000000000")                             Environment Variable      
 env.MAX_PER_IP_DAY ("3")                                    Environment Variable      
 env.MAX_PER_DAY ("30")                                      Environment Variable      
 env.DIAG_PER_RUN ("2")                                      Environment Variable      
 
-Uploaded schupeno (1.76 sec)
-Deployed schupeno triggers (0.71 sec)
+Uploaded schupeno (1.66 sec)
+Deployed schupeno triggers (0.63 sec)
   https://schupeno.mihov-emil.workers.dev
   schedule: 7-57/10 * * * *
-Current Version ID: 863f266b-7d9a-4e7f-9120-faadf3ac01a3
+Current Version ID: 1fc56a0b-6d56-4a54-8e5d-4ee272a071cd
 
 Cloudflare collects anonymous telemetry about your usage of Wrangler. Learn more at https://github.com/cloudflare/workers-sdk/tree/main/packages/wrangler/telemetry.md
-health: {"ok":true,"terms":"2026-12-31"}
+health: {"ok":true,"terms":"2027-01-01"}
 upload 2500000 (200): 200
 delete wrong code (404): 404
 delete (200): 200
@@ -25,4 +25,5 @@ finish too early (400): 400
 part 2 (200): 200
 finish (200): 200
 delete (200): 200
+wrong secret link (404): 404
 foreign origin (403): 403
