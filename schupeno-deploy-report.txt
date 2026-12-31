@@ -1,4 +1,4 @@
-== SCHUPENO deploy Thu Dec 31 19:45:20 UTC 2026 ==
+== SCHUPENO deploy Thu Dec 31 19:47:14 UTC 2026 ==
 env.ALLOWED_ORIGINS ("https://emillion-lab.github.io")      Environment Variable      
 env.MODEL ("@cf/openai/gpt-oss-120b")                       Environment Variable      
 env.MAX_FILE_BYTES ("5000000")                              Environment Variable      
@@ -7,11 +7,11 @@ env.MAX_PER_IP_DAY ("3")                                    Environment Variable
 env.MAX_PER_DAY ("30")                                      Environment Variable      
 env.DIAG_PER_RUN ("2")                                      Environment Variable      
 
-Uploaded schupeno (0.94 sec)
-Deployed schupeno triggers (0.80 sec)
+Uploaded schupeno (1.78 sec)
+Deployed schupeno triggers (0.78 sec)
   https://schupeno.mihov-emil.workers.dev
-  schedule: 17 * * * *
-Current Version ID: 051393c9-80d9-4936-84a9-5a4adb77cde7
+  schedule: 7-57/10 * * * *
+Current Version ID: 82107020-9648-464e-9f9f-c5d5e0a157f9
 
 Cloudflare collects anonymous telemetry about your usage of Wrangler. Learn more at https://github.com/cloudflare/workers-sdk/tree/main/packages/wrangler/telemetry.md
 health: {"ok":true,"terms":"2026-12-31"}
