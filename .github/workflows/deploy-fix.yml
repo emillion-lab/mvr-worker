@@ -42,16 +42,20 @@ jobs:
           M='X-Meta: %7B%22name%22%3A%22smoke.json%22%2C%22email%22%3A%22smoke%40example.com%22%2C%22note%22%3A%22smoke%22%2C%22terms%22%3A%222026-12-31%22%7D'
           code() { curl -s -o /tmp/o.json -w "%{http_code}" "$@"; }
           echo "== FIX deploy $(date -u) ==" > $R
-          tail -n 15 /tmp/deploy.log >> $R 2>/dev/null || echo "no deploy log" >> $R
+          tail -n 22 /tmp/deploy.log >> $R 2>/dev/null || echo "no deploy log" >> $R
           sleep 15
           echo "health: $(curl -s $B/api/health | head -c 200)" >> $R
-          head -c 2500000 /dev/urandom > /tmp/big.bin
-          echo "upload 2.5MB (200): $(code -X POST $B/api/upload -H "$O" -H "$M" --data-binary @/tmp/big.bin)" >> $R
-          cp /tmp/o.json /tmp/up.json
-          jq -c '{id, code:"wrong"}' /tmp/up.json > /tmp/w.json 2>/dev/null || true
-          jq -c '{id, code}' /tmp/up.json > /tmp/d.json 2>/dev/null || true
-          echo "delete wrong code (404): $(code -X POST $B/api/delete -H "$O" -d @/tmp/w.json)" >> $R
-          echo "delete (200): $(code -X POST $B/api/delete -H "$O" -d @/tmp/d.json)" >> $R
+          for S in 2500000 52428800; do
+            head -c $S /dev/urandom > /tmp/big.bin
+            echo "upload $S (200): $(code -X POST $B/api/upload -H "$O" -H "$M" -H 'Expect:' --data-binary @/tmp/big.bin)" >> $R
+            cp /tmp/o.json /tmp/up.json
+            jq -c '{id, code:"wrong"}' /tmp/up.json > /tmp/w.json 2>/dev/null || true
+            jq -c '{id, code}' /tmp/up.json > /tmp/d.json 2>/dev/null || true
+            echo "delete wrong code (404): $(code -X POST $B/api/delete -H "$O" -d @/tmp/w.json)" >> $R
+            echo "delete (200): $(code -X POST $B/api/delete -H "$O" -d @/tmp/d.json)" >> $R
+          done
+          echo x >> /tmp/big.bin
+          echo "over 50 MB (413): $(code -X POST $B/api/upload -H "$O" -H "$M" -H 'Expect:' --data-binary @/tmp/big.bin)" >> $R
           echo "foreign origin (403): $(code -X POST $B/api/upload -H 'Origin: https://evil.example' -H "$M" -d x)" >> $R
           cat $R
           git config user.name "ci"
