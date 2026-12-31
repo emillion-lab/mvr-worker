@@ -37,26 +37,34 @@ jobs:
         if: always()
         run: |
           R="fix-deploy-report.txt"
-          B="https://schupeno.mihov-emil.workers.dev"
+          A="https://schupeno.mihov-emil.workers.dev/api"
           O="Origin: https://emillion-lab.github.io"
           M='X-Meta: %7B%22name%22%3A%22smoke.json%22%2C%22email%22%3A%22smoke%40example.com%22%2C%22note%22%3A%22smoke%22%2C%22terms%22%3A%222026-12-31%22%7D'
-          code() { curl -s -o /tmp/o.json -w "%{http_code}" "$@"; }
+          J='{"name":"smoke.bin","email":"smoke@example.com","terms":"2026-12-31","size":'
+          code() { curl -s -o /tmp/o.json -w "%{http_code}" -X POST -H "$O" -H 'Expect:' "$@"; }
           echo "== FIX deploy $(date -u) ==" > $R
-          tail -n 22 /tmp/deploy.log >> $R 2>/dev/null || echo "no deploy log" >> $R
+          tail -n 12 /tmp/deploy.log >> $R 2>/dev/null || echo "no deploy log" >> $R
           sleep 15
-          echo "health: $(curl -s $B/api/health | head -c 200)" >> $R
-          for S in 2500000 52428800; do
+          echo "health: $(curl -s $A/health | head -c 200)" >> $R
+          for S in 2500000 99000000; do
             head -c $S /dev/urandom > /tmp/big.bin
-            echo "upload $S (200): $(code -X POST $B/api/upload -H "$O" -H "$M" -H 'Expect:' --data-binary @/tmp/big.bin)" >> $R
-            cp /tmp/o.json /tmp/up.json
-            jq -c '{id, code:"wrong"}' /tmp/up.json > /tmp/w.json 2>/dev/null || true
-            jq -c '{id, code}' /tmp/up.json > /tmp/d.json 2>/dev/null || true
-            echo "delete wrong code (404): $(code -X POST $B/api/delete -H "$O" -d @/tmp/w.json)" >> $R
-            echo "delete (200): $(code -X POST $B/api/delete -H "$O" -d @/tmp/d.json)" >> $R
+            echo "upload $S (200): $(code $A/upload -H "$M" -T /tmp/big.bin)" >> $R
+            jq -c '{id, code:"wrong"}' /tmp/o.json > /tmp/w.json 2>/dev/null || true
+            jq -c '{id, code}' /tmp/o.json > /tmp/d.json 2>/dev/null || true
+            echo "delete wrong code (404): $(code $A/delete -d @/tmp/w.json)" >> $R
+            echo "delete (200): $(code $A/delete -d @/tmp/d.json)" >> $R
           done
-          echo x >> /tmp/big.bin
-          echo "over 50 MB (413): $(code -X POST $B/api/upload -H "$O" -H "$M" -H 'Expect:' --data-binary @/tmp/big.bin)" >> $R
-          echo "foreign origin (403): $(code -X POST $B/api/upload -H 'Origin: https://evil.example' -H "$M" -d x)" >> $R
+          echo "over 500 MB (413): $(code $A/start -d "${J}500000001}")" >> $R
+          echo "start 150 MB (200): $(code $A/start -d "${J}150000000}")" >> $R
+          jq -c '{id, code}' /tmp/o.json > /tmp/d.json 2>/dev/null || true
+          I=$(jq -r .id /tmp/d.json); C="X-Code: $(jq -r .code /tmp/d.json)"
+          echo "part 1 (200): $(code "$A/part?id=$I&n=1" -H "$C" -T /tmp/big.bin)" >> $R
+          echo "finish too early (400): $(code $A/finish -d @/tmp/d.json)" >> $R
+          head -c 51000000 /dev/urandom > /tmp/p2.bin
+          echo "part 2 (200): $(code "$A/part?id=$I&n=2" -H "$C" -T /tmp/p2.bin)" >> $R
+          echo "finish (200): $(code $A/finish -d @/tmp/d.json)" >> $R
+          echo "delete (200): $(code $A/delete -d @/tmp/d.json)" >> $R
+          echo "foreign origin (403): $(curl -s -o /dev/null -w '%{http_code}' -X POST $A/upload -H 'Origin: https://evil.example' -H "$M" -d x)" >> $R
           cat $R
           git config user.name "ci"
           git config user.email "ci@emillion-lab"
