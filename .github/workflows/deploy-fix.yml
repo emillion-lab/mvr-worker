@@ -39,8 +39,9 @@ jobs:
           R="fix-deploy-report.txt"
           A="https://schupeno.mihov-emil.workers.dev/api"
           O="Origin: https://emillion-lab.github.io"
-          M='X-Meta: %7B%22name%22%3A%22smoke.json%22%2C%22email%22%3A%22smoke%40example.com%22%2C%22note%22%3A%22smoke%22%2C%22terms%22%3A%222026-12-31%22%7D'
-          J='{"name":"smoke.bin","email":"smoke@example.com","terms":"2026-12-31","size":'
+          T=$(sed -n "s/.*TERMS = '\([0-9-]*\)'.*/\1/p" /tmp/s/worker/src/index.js)
+          M='X-Meta: %7B%22name%22%3A%22smoke.json%22%2C%22email%22%3A%22smoke%40example.com%22%2C%22note%22%3A%22smoke%22%2C%22terms%22%3A%22'$T'%22%7D'
+          J='{"name":"smoke.bin","email":"smoke@example.com","terms":"'$T'","size":'
           code() { curl -s -o /tmp/o.json -w "%{http_code}" -X POST -H "$O" -H 'Expect:' "$@"; }
           echo "== FIX deploy $(date -u) ==" > $R
           tail -n 12 /tmp/deploy.log >> $R 2>/dev/null || echo "no deploy log" >> $R
@@ -64,6 +65,7 @@ jobs:
           echo "part 2 (200): $(code "$A/part?id=$I&n=2" -H "$C" -T /tmp/p2.bin)" >> $R
           echo "finish (200): $(code $A/finish -d @/tmp/d.json)" >> $R
           echo "delete (200): $(code $A/delete -d @/tmp/d.json)" >> $R
+          echo "wrong secret link (404): $(curl -s -o /dev/null -w '%{http_code}' ${A%/api}/r/aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa)" >> $R
           echo "foreign origin (403): $(curl -s -o /dev/null -w '%{http_code}' -X POST $A/upload -H 'Origin: https://evil.example' -H "$M" -d x)" >> $R
           cat $R
           git config user.name "ci"
